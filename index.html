@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Di Sản Áo Dài Trong Kỷ Nguyên Số | Bảo Tàng Triển Lãm Trực Tuyến</title>
+
+  <!-- Google Fonts hỗ trợ tiếng Việt chuẩn nghệ thuật và hiện đại -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#7A1422',
+              dark: '#540B15',
+              deep: '#38060D',
+              light: '#9E1E30',
+            },
+            cream: {
+              DEFAULT: '#FAF3E3',
+              rich: '#F3E6CC',
+              ivory: '#FFFDF9',
+            },
+            bronze: {
+              DEFAULT: '#C59B47',
+              light: '#DFBE77',
+              dark: '#967128',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'museum': '0 20px 50px -12px rgba(84, 11, 21, 0.16)',
+            'gold': '0 10px 30px -5px rgba(197, 155, 71, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Thiết lập biến màu và kiểu dáng bảo tàng số */
+    :root {
+      --crimson-primary: #7A1422;
+      --crimson-dark: #540B15;
+      --cream-bg: #FAF3E3;
+      --ivory-bg: #FFFDF9;
+      --bronze-gold: #C59B47;
+      --bronze-light: #DFBE77;
+    }
+
+    body {
+      background-color: var(--ivory-bg);
+      color: #2A1619;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Họa tiết nền gấm chìm tinh tế */
+    .bg-brocade {
+      background-color: #FAF3E3;
+      background-image: radial-gradient(rgba(197, 155, 71, 0.16) 1px, transparent 1px),
+                        radial-gradient(rgba(122, 20, 34, 0.06) 1px, #FAF3E3 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Hiệu ứng Glassmorphism sang trọng */
+    .glass-nav {
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(197, 155, 71, 0.28);
+    }
+
+    .glass-card {
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(197, 155, 71, 0.35);
+    }
+
+    .glass-dark {
+      background: rgba(56, 6, 13, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(223, 190, 119, 0.35);
+    }
+
+    /* Viền khung vàng đồng nghệ thuật */
+    .gold-border-frame {
+      position: relative;
+      border: 1px solid rgba(197, 155, 71, 0.45);
+    }
+    .gold-border-frame::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(197, 155, 71, 0.22);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Hiệu ứng chuyển động khi cuộn trang */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Thanh cuộn tùy chỉnh */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF3E3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B47;
+      border-radius: 999px;
+      border: 2px solid #FAF3E3;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A1422;
+    }
+
+    /* Hiệu ứng xoay chậm cho họa tiết trống đồng */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-dongson {
+      animation: slowSpin 90s linear infinite;
+    }
+
+    /* Nút bấm vàng đồng ánh kim */
+    .btn-gold-shimmer {
+      background: linear-gradient(135deg, #C59B47 0%, #DFBE77 50%, #B38735 100%);
+      background-size: 200% auto;
+      transition: all 0.4s ease;
+    }
+    .btn-gold-shimmer:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(197, 155, 71, 0.5);
+    }
+
+    /* Vùng kéo thả tệp */
+    .drop-zone-active {
+      border-color: #7A1422 !important;
+      background-color: rgba(122, 20, 34, 0.06) !important;
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-cream-ivory">
+
+  <!-- ==================== 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (GLASSMORPHISM NAVBAR) ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo & Tên triển lãm -->
+        <a href="#trang-chu" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-crimson to-crimson-dark border border-bronze flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Biểu tượng Hoa Sen vàng đồng SVG -->
+            <svg class="w-6 h-6 text-bronze-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M32 10C26 20 26 32 32 44C38 32 38 20 32 10Z" fill="rgba(223,190,119,0.2)"/>
+              <path d="M32 44C21 39 14 29 17 18C24 22 29 31 32 44Z"/>
+              <path d="M32 44C43 39 50 29 47 18C40 22 35 31 32 44Z"/>
+              <path d="M32 46C18 45 9 38 8 28C16 29 24 35 32 46Z"/>
+              <path d="M32 46C46 45 55 38 56 28C48 29 40 35 32 46Z"/>
+              <path d="M18 51C24 54 40 54 46 51" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-base sm:text-lg font-bold tracking-wide text-crimson uppercase leading-tight">
+              Di Sản Áo Dài
+            </span>
+            <span class="block text-[11px] sm:text-xs tracking-[0.18em] text-bronze-dark uppercase font-medium">
+              Trong Kỷ Nguyên Số
+            </span>
+          </div>
+        </a>
+
+        <!-- Liên kết điều hướng Desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#trang-chu" class="text-sm font-medium text-crimson-dark hover:text-bronze-dark transition-colors py-2">Trang chủ</a>
+          <a href="#hanh-trinh-lich-su" class="text-sm font-medium text-crimson-dark hover:text-bronze-dark transition-colors py-2">Hành trình lịch sử</a>
+          <a href="#bo-suu-tap" class="text-sm font-medium text-crimson-dark hover:text-bronze-dark transition-colors py-2">Bộ sưu tập</a>
+          <a href="#quan-ly-tu-lieu" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-crimson text-cream-ivory text-sm font-medium hover:bg-crimson-dark transition-all shadow-sm">
+            <svg class="w-4 h-4 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Quản lý tư liệu
+          </a>
+        </nav>
+
+        <!-- Nút Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Mở thực đơn điều hướng" class="md:hidden p-2.5 rounded-xl border border-bronze/40 text-crimson hover:bg-cream transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile xổ xuống -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-bronze/25 bg-cream-ivory/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2 shadow-xl">
+      <a href="#trang-chu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-crimson-dark hover:bg-cream">Trang chủ</a>
+      <a href="#hanh-trinh-lich-su" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-crimson-dark hover:bg-cream">Hành trình lịch sử (6 giai đoạn)</a>
+      <a href="#bo-suu-tap" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-crimson-dark hover:bg-cream">Bộ sưu tập hình ảnh & video</a>
+      <a href="#quan-ly-tu-lieu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-crimson text-cream-ivory text-center mt-2">Quản lý tư liệu triển lãm</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. TRANG CHỦ (HERO SECTION) ==================== -->
+  <section id="trang-chu" class="relative min-h-screen pt-20 flex items-center overflow-hidden bg-crimson-deep text-cream-ivory">
+    <!-- Ảnh bìa nền: Mặc định là tác phẩm nghệ thuật lụa đỏ đô & hoa sen vàng đồng, thay thế được bằng ảnh người dùng tải lên -->
+    <div id="hero-cover-container" class="absolute inset-0 z-0">
+      <!-- Ảnh bìa tùy chỉnh do người dùng tải lên (ẩn nếu chưa tải) -->
+      <img id="hero-custom-cover" src="" alt="Ảnh bìa triển lãm Di sản Áo dài Việt Nam" class="hidden w-full h-full object-cover object-center transition-opacity duration-700" />
+
+      <!-- Nghệ thuật nền mặc định (Default Heritage Art) -->
+      <div id="hero-default-art" class="w-full h-full relative bg-gradient-to-br from-[#3B060E] via-[#7A1422] to-[#4A0912]">
+        <!-- Họa tiết Trống đồng Đông Sơn chìm xoay nhẹ -->
+        <svg class="absolute -right-32 -top-24 w-[680px] h-[680px] text-bronze/15 animate-dongson pointer-events-none" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+          <circle cx="200" cy="200" r="190" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="200" cy="200" r="165" stroke-width="2"/>
+          <circle cx="200" cy="200" r="135" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="200" cy="200" r="105" stroke-width="2"/>
+          <circle cx="200" cy="200" r="70" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="32" stroke-width="2"/>
+          <!-- Ngôi sao 12 cánh giữa mặt trống -->
+          <polygon points="200,155 208,185 238,175 216,198 242,216 210,213 215,245 200,218 185,245 190,213 158,216 184,198 162,175 192,185" fill="rgba(197,155,71,0.12)" stroke-width="1.2"/>
+        </svg>
+
+        <!-- Minh họa nghệ thuật Dáng Áo Dài & Hoa Sen Vàng Đồng bên phải -->
+        <svg class="absolute right-4 lg:right-16 bottom-0 h-[82%] max-h-[680px] w-auto opacity-35 lg:opacity-65 pointer-events-none" viewBox="0 0 420 620" fill="none">
+          <defs>
+            <linearGradient id="silkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#DFBE77" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#C59B47" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FAF3E3" stop-opacity="0.2"/>
+            </linearGradient>
+            <linearGradient id="aoDaiFlow" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#DFBE77" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#7A1422" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+          <!-- Vòng hào quang trăng rằm -->
+          <circle cx="230" cy="230" r="165" stroke="url(#silkGold)" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <circle cx="230" cy="230" r="142" fill="rgba(223,190,119,0.06)"/>
+          <!-- Đường nét cách điệu cổ cao & tà áo dài thướt tha -->
+          <path d="M215 110 C225 106, 240 106, 248 110 L252 132 C240 136, 224 136, 212 132 Z" stroke="url(#silkGold)" stroke-width="2" fill="rgba(223,190,119,0.15)"/>
+          <path d="M212 132 C175 148, 152 195, 130 330 C160 325, 178 270, 192 215 C195 265, 175 415, 135 585 L228 585 C234 455, 236 335, 234 255" stroke="url(#silkGold)" stroke-width="2.2" fill="url(#aoDaiFlow)"/>
+          <path d="M252 132 C292 150, 315 205, 342 340 C310 332, 288 275, 272 215 C268 275, 292 425, 338 585 L242 585 C238 455, 236 335, 234 255" stroke="url(#silkGold)" stroke-width="2.2" fill="url(#aoDaiFlow)"/>
+          <!-- Nếp lụa bay mềm mại -->
+          <path d="M168 380 C210 365, 265 405, 315 385" stroke="#DFBE77" stroke-width="1.3" stroke-opacity="0.65"/>
+          <path d="M152 465 C205 445, 275 495, 328 470" stroke="#DFBE77" stroke-width="1.3" stroke-opacity="0.5"/>
+          <!-- Đóa sen nở rộ dưới chân tà áo -->
+          <g transform="translate(155, 495)" stroke="#DFBE77" stroke-width="1.6">
+            <path d="M75 15 C60 40, 60 65, 75 90 C90 65, 90 40, 75 15 Z" fill="rgba(223,190,119,0.2)"/>
+            <path d="M75 90 C48 78, 32 52, 40 28 C58 38, 68 60, 75 90 Z" fill="rgba(223,190,119,0.14)"/>
+            <path d="M75 90 C102 78, 118 52, 110 28 C92 38, 82 60, 75 90 Z" fill="rgba(223,190,119,0.14)"/>
+            <path d="M75 92 C38 90, 15 72, 12 48 C34 52, 54 68, 75 92 Z"/>
+            <path d="M75 92 C112 90, 135 72, 138 48 C116 52, 96 68, 75 92 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Lớp phủ gradient đảm bảo chữ luôn đọc rõ dù người dùng tải ảnh bìa sáng hay tối -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#2B040A]/92 via-[#470913]/78 to-[#2B040A]/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#2B040A] via-transparent to-black/30"></div>
+    </div>
+
+    <!-- Công cụ Tải ảnh bìa lên ngay trên góc trang chủ -->
+    <div class="absolute top-24 right-4 sm:right-8 z-20 flex flex-wrap items-center gap-2">
+      <input type="file" id="cover-upload-input" accept=".jpg,.jpeg,.png,.webp" class="hidden" />
+      <button type="button" id="btn-upload-cover" class="glass-dark hover:bg-crimson text-cream-ivory text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full flex items-center gap-2 transition-all shadow-lg cursor-pointer">
+        <svg class="w-4 h-4 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Tải ảnh bìa lên</span>
+      </button>
+      <button type="button" id="btn-reset-cover" class="hidden glass-dark hover:bg-red-900/90 text-cream/90 text-xs font-medium px-3 py-2 rounded-full items-center gap-1.5 transition-all shadow-lg cursor-pointer" title="Khôi phục ảnh bìa mặc định">
+        <svg class="w-3.5 h-3.5 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Mặc định</span>
+      </button>
+    </div>
+
+    <!-- Nội dung chính Trang chủ -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+      <div class="max-w-3xl">
+        <!-- Nhãn phụ -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-dark text-bronze-light text-xs sm:text-sm font-medium tracking-[0.16em] uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-bronze-light animate-pulse"></span>
+          Di Sản Áo Dài Trong Kỷ Nguyên Số
+        </div>
+
+        <!-- Tiêu đề lớn -->
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-cream-ivory leading-[1.12] mb-6">
+          BẢO TỒN DI SẢN <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-bronze-light via-[#F5E0A3] to-bronze">
+            ÁO DÀI VIỆT NAM
+          </span>
+        </h1>
+
+        <!-- Đường kẻ trang trí hoa văn vàng đồng -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-[1.5px] w-16 bg-gradient-to-r from-bronze-light to-transparent"></div>
+          <svg class="w-5 h-5 text-bronze-light" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+          </svg>
+          <div class="h-[1.5px] w-32 bg-gradient-to-r from-bronze-light to-transparent"></div>
+        </div>
+
+        <!-- Lời giới thiệu trang trọng -->
+        <p class="text-base sm:text-lg md:text-xl text-cream/90 font-light leading-relaxed mb-9 max-w-2xl">
+          Không gian bảo tàng số lưu giữ, tái hiện và tôn vinh hành trình hàng thế kỷ của tà áo dài Việt Nam — từ nét mộc mạc, đoan trang của áo giao lĩnh, tứ thân, ngũ thân xưa đến vẻ đẹp thanh lịch vượt thời gian trong nhịp sống đương đại.
+        </p>
+
+        <!-- Hai nút hành động chính -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#hanh-trinh-lich-su" class="btn-gold-shimmer text-crimson-deep font-semibold px-7 py-3.5 rounded-full inline-flex items-center gap-2.5 text-sm sm:text-base shadow-gold">
+            <span>KHÁM PHÁ TRIỂN LÃM</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <a href="#quan-ly-tu-lieu" class="glass-dark hover:bg-cream-ivory hover:text-crimson-dark text-cream-ivory font-medium px-7 py-3.5 rounded-full inline-flex items-center gap-2.5 text-sm sm:text-base transition-all">
+            <svg class="w-5 h-5 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>TẢI TƯ LIỆU LÊN</span>
+          </a>
+        </div>
+
+        <!-- Thống kê trực quan của bảo tàng số -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-bronze/25 max-w-xl">
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-bronze-light">06</div>
+            <div class="text-xs sm:text-sm text-cream/75 mt-0.5">Thời kỳ lịch sử</div>
+          </div>
+          <div>
+            <div id="hero-stat-media" class="font-serif text-2xl sm:text-3xl font-bold text-bronze-light">00</div>
+            <div class="text-xs sm:text-sm text-cream/75 mt-0.5">Tư liệu lưu trữ số</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-bronze-light">100%</div>
+            <div class="text-xs sm:text-sm text-cream/75 mt-0.5">Lưu trữ IndexedDB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HÀNH TRÌNH LỊCH SỬ ÁO DÀI (6 GIAI ĐOẠN) ==================== -->
+  <section id="hanh-trinh-lich-su" class="py-20 sm:py-28 bg-brocade relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tiêu đề phân khu -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+        <span class="inline-block text-xs sm:text-sm font-semibold tracking-[0.22em] text-bronze-dark uppercase mb-3">
+          Dòng Chảy Văn Hóa & Mỹ Thuật
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-crimson mb-5">
+          Hành Trình Lịch Sử Áo Dài
+        </h2>
+        <p class="text-sm sm:text-base text-[#4B2C30] leading-relaxed">
+          Qua hơn ba thế kỷ biến thiên cùng lịch sử dân tộc, tà áo dài Việt Nam không ngừng chắt lọc tinh hoa để định hình nên biểu tượng thẩm mỹ độc đáo. Mỗi phòng trưng bày dưới đây lưu giữ dấu ấn riêng biệt kèm tư liệu hình ảnh, video thực tế.
+        </p>
+      </div>
+
+      <!-- Thanh chọn nhanh 6 giai đoạn -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14 reveal-on-scroll">
+        <a href="#stage-giao-linh" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">1. Áo giao lĩnh</a>
+        <a href="#stage-tu-than" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">2. Áo tứ thân</a>
+        <a href="#stage-ngu-than" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">3. Áo ngũ thân</a>
+        <a href="#stage-lemur-le-pho" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">4. Lemur & Lê Phổ</a>
+        <a href="#stage-raglan" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">5. Áo dài Raglan</a>
+        <a href="#stage-hien-dai" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream-ivory border border-bronze/40 text-crimson-dark hover:bg-crimson hover:text-cream-ivory transition-all shadow-sm">6. Áo dài hiện đại</a>
+      </div>
+
+      <!-- Container chứa 6 Phòng Trưng Bày Lịch Sử (Render bằng JS để đồng bộ dữ liệu động) -->
+      <div id="stages-container" class="space-y-14 sm:space-y-20"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. BỘ SƯU TẬP HÌNH ẢNH VÀ VIDEO (GALLERY) ==================== -->
+  <section id="bo-suu-tap" class="py-20 sm:py-28 bg-cream-ivory border-t border-bronze/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tiêu đề Bộ sưu tập -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+        <div>
+          <span class="inline-block text-xs sm:text-sm font-semibold tracking-[0.22em] text-bronze-dark uppercase mb-2">
+            Kho Lưu Trữ Trực Quan
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-crimson">
+            Bộ Sưu Tập Hình Ảnh & Video
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-[#4B2C30] max-w-md">
+          Nhấn vào bất kỳ hình ảnh hoặc video nào để chiêm ngưỡng ở kích thước lớn toàn màn hình cùng thông tin chú giải chi tiết.
+        </p>
+      </div>
+
+      <!-- Thanh bộ lọc trực quan theo Giai đoạn & Định dạng -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 mb-12 shadow-sm reveal-on-scroll">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <!-- Lọc theo giai đoạn -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-bronze-dark mb-2.5">Lọc theo giai đoạn lịch sử:</span>
+            <div id="gallery-stage-filters" class="flex flex-wrap gap-2">
+              <button type="button" data-stage-filter="all" class="stage-filter-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-crimson text-cream-ivory transition-all">
+                Tất cả giai đoạn
+              </button>
+              <button type="button" data-stage-filter="giao-linh" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Áo giao lĩnh
+              </button>
+              <button type="button" data-stage-filter="tu-than" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Áo tứ thân
+              </button>
+              <button type="button" data-stage-filter="ngu-than" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Áo ngũ thân
+              </button>
+              <button type="button" data-stage-filter="lemur-le-pho" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Lemur & Lê Phổ
+              </button>
+              <button type="button" data-stage-filter="raglan" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Áo dài Raglan
+              </button>
+              <button type="button" data-stage-filter="hien-dai" class="stage-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream text-crimson-dark hover:bg-bronze/20 transition-all">
+                Áo dài hiện đại
+              </button>
+            </div>
+          </div>
+
+          <!-- Lọc theo định dạng -->
+          <div class="lg:border-l lg:border-bronze/30 lg:pl-6">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-bronze-dark mb-2.5">Định dạng tư liệu:</span>
+            <div class="inline-flex rounded-xl bg-cream p-1 border border-bronze/30">
+              <button type="button" data-type-filter="all" class="type-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-crimson text-cream-ivory transition-all">
+                Tất cả
+              </button>
+              <button type="button" data-type-filter="image" class="type-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-crimson-dark hover:text-crimson transition-all">
+                Hình ảnh
+              </button>
+              <button type="button" data-type-filter="video" class="type-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-crimson-dark hover:text-crimson transition-all">
+                Video
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khu vực 1: Thư Viện Hình Ảnh -->
+      <div id="gallery-images-wrapper" class="mb-16">
+        <div class="flex items-center justify-between mb-6 border-b border-bronze/30 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-crimson-dark">Thư Viện Hình Ảnh Triển Lãm</h3>
+          </div>
+          <span id="image-count-badge" class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-cream text-crimson-dark border border-bronze/30">0 hình ảnh</span>
+        </div>
+
+        <div id="gallery-images-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+
+      <!-- Khu vực 2: Thư Viện Video -->
+      <div id="gallery-videos-wrapper">
+        <div class="flex items-center justify-between mb-6 border-b border-bronze/30 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-crimson-dark">Thư Viện Video Tư Liệu</h3>
+          </div>
+          <span id="video-count-badge" class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-cream text-crimson-dark border border-bronze/30">0 video</span>
+        </div>
+
+        <div id="gallery-videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. QUẢN LÝ TƯ LIỆU TRIỂN LÃM (INDEXEDDB) ==================== -->
+  <section id="quan-ly-tu-lieu" class="py-20 sm:py-28 bg-gradient-to-b from-[#FAF3E3] to-[#F3E6CC] border-t border-bronze/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tiêu đề khu vực quản lý tư liệu -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-semibold tracking-[0.18em] uppercase mb-3">
+          Hệ Thống Số Hóa Di Sản
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-crimson mb-4">
+          QUẢN LÝ TƯ LIỆU TRIỂN LÃM
+        </h2>
+        <p class="text-sm sm:text-base text-[#4B2C30]">
+          Tải lên hình ảnh và video chất lượng cao từ điện thoại hoặc máy tính của bạn. Toàn bộ dữ liệu được lưu trực tiếp trong bộ nhớ trình duyệt <strong>IndexedDB</strong>, hiển thị tự động vào đúng giai đoạn lịch sử và bảo toàn ngay cả khi tải lại trang.
+        </p>
+      </div>
+
+      <!-- Bảng hướng dẫn sử dụng 4 bước rõ ràng -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 mb-10 shadow-museum reveal-on-scroll">
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-crimson-dark mb-5 flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-bronze-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Hướng Dẫn Quy Trình Đóng Góp & Quản Lý Tư Liệu (4 Bước)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-cream-ivory/90 rounded-2xl p-4 border border-bronze/30">
+            <div class="w-8 h-8 rounded-full bg-crimson text-cream-ivory font-serif font-bold flex items-center justify-center text-sm mb-3">1</div>
+            <h4 class="font-semibold text-sm text-crimson-dark mb-1">Chọn tệp từ thiết bị</h4>
+            <p class="text-xs text-[#5B3A3E] leading-relaxed">Nhấn <strong>"TẢI HÌNH ẢNH LÊN"</strong> (JPG, JPEG, PNG, WEBP) hoặc <strong>"TẢI VIDEO LÊN"</strong> (MP4, WEBM), có thể chọn nhiều tệp cùng lúc.</p>
+          </div>
+          <div class="bg-cream-ivory/90 rounded-2xl p-4 border border-bronze/30">
+            <div class="w-8 h-8 rounded-full bg-crimson text-cream-ivory font-serif font-bold flex items-center justify-center text-sm mb-3">2</div>
+            <h4 class="font-semibold text-sm text-crimson-dark mb-1">Xem trước & Nhập thông tin</h4>
+            <p class="text-xs text-[#5B3A3E] leading-relaxed">Kiểm tra ảnh hoặc phát thử video xem trước, nhập <em>Tên tư liệu, Tiêu đề, Mô tả</em> và chọn <em>Giai đoạn lịch sử</em>.</p>
+          </div>
+          <div class="bg-cream-ivory/90 rounded-2xl p-4 border border-bronze/30">
+            <div class="w-8 h-8 rounded-full bg-crimson text-cream-ivory font-serif font-bold flex items-center justify-center text-sm mb-3">3</div>
+            <h4 class="font-semibold text-sm text-crimson-dark mb-1">Lưu vào triển lãm số</h4>
+            <p class="text-xs text-[#5B3A3E] leading-relaxed">Nhấn nút <strong>"LƯU TƯ LIỆU"</strong>. Thanh tiến trình sẽ ghi dữ liệu vào IndexedDB và tự động đưa tư liệu lên phòng trưng bày.</p>
+          </div>
+          <div class="bg-cream-ivory/90 rounded-2xl p-4 border border-bronze/30">
+            <div class="w-8 h-8 rounded-full bg-crimson text-cream-ivory font-serif font-bold flex items-center justify-center text-sm mb-3">4</div>
+            <h4 class="font-semibold text-sm text-crimson-dark mb-1">Thay thế hoặc Xóa</h4>
+            <p class="text-xs text-[#5B3A3E] leading-relaxed">Quản lý toàn bộ tư liệu đã lưu ở danh sách bên dưới: xem kích thước lớn, thay thế tệp mới hoặc xóa khỏi kho lưu trữ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khu vực Tải lên & Kéo thả tệp -->
+      <div id="upload-drop-zone" class="bg-cream-ivory rounded-3xl p-6 sm:p-10 border-2 border-dashed border-bronze transition-all shadow-museum mb-10 reveal-on-scroll">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="w-16 h-16 rounded-2xl bg-crimson/10 text-crimson mx-auto flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-crimson-dark mb-2">
+            Nạp Tư Liệu Hình Ảnh & Video Vào Hàng Đợi Xem Trước
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5B3A3E] mb-6">
+            Kéo thả nhiều tệp vào khung này hoặc sử dụng hai nút chức năng bên dưới.<br />
+            <span class="text-bronze-dark font-medium">Định dạng ảnh: JPG, JPEG, PNG, WEBP • Định dạng video: MP4, WEBM</span>
+          </p>
+
+          <!-- Input file ẩn hoạt động thực tế -->
+          <input type="file" id="input-upload-images" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="hidden" />
+          <input type="file" id="input-upload-videos" accept=".mp4,.webm,video/mp4,video/webm" multiple class="hidden" />
+
+          <!-- Hai nút tải lên nổi bật -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button type="button" id="btn-trigger-image-upload" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-crimson hover:bg-crimson-dark text-cream-ivory font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-lg transition-all cursor-pointer">
+              <svg class="w-5 h-5 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>TẢI HÌNH ẢNH LÊN</span>
+            </button>
+
+            <button type="button" id="btn-trigger-video-upload" class="w-full sm:w-auto px-7 py-3.5 rounded-full btn-gold-shimmer text-crimson-deep font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-lg cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>TẢI VIDEO LÊN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến trình (Progress Bar) thực tế khi nạp tệp hoặc lưu vào IndexedDB -->
+        <div id="upload-progress-wrapper" class="hidden max-w-2xl mx-auto mt-8 bg-cream rounded-2xl p-4 border border-bronze/40">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-crimson-dark mb-2">
+            <span id="upload-progress-label">Đang xử lý tư liệu...</span>
+            <span id="upload-progress-percent" class="font-bold text-crimson">0%</span>
+          </div>
+          <div class="w-full h-3 bg-cream-ivory rounded-full overflow-hidden border border-bronze/30">
+            <div id="upload-progress-bar" class="h-full bg-gradient-to-r from-crimson via-crimson-light to-bronze transition-all duration-200 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHU VỰC XEM TRƯỚC TRƯỚC KHI LƯU (STAGING / PREVIEW AREA) -->
+      <div id="staging-section" class="hidden mb-14 bg-cream-ivory rounded-3xl p-6 sm:p-8 border-2 border-bronze shadow-museum">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-bronze/30">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bronze-dark">Bước 2 & 3: Biên tập trước khi xuất bản</span>
+            <h3 class="font-serif text-2xl font-bold text-crimson">
+              Xem Trước Tư Liệu & Nhập Thông Tin (<span id="staging-count">0</span> tệp)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="btn-clear-staging" class="px-4 py-2.5 rounded-full border border-crimson/30 text-crimson hover:bg-crimson/10 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+              Hủy tất cả
+            </button>
+            <button type="button" id="btn-save-all-staging" class="px-6 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-cream-ivory font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-gold transition-all cursor-pointer">
+              <svg class="w-4 h-4 text-bronze-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>LƯU TƯ LIỆU VÀO TRIỂN LÃM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Danh sách thẻ xem trước từng tệp -->
+        <div id="staging-items-list" class="space-y-6"></div>
+      </div>
+
+      <!-- DANH SÁCH TƯ LIỆU ĐÃ LƯU TRONG TRIỂN LÃM (QUẢN LÝ XÓA / THAY THẾ) -->
+      <div class="bg-cream-ivory rounded-3xl p-6 sm:p-8 border border-bronze/40 shadow-museum reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-bronze/30">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-bronze-dark">Cơ Sở Dữ Liệu Bảo Tàng Số (IndexedDB)</span>
+            <h3 class="font-serif text-2xl font-bold text-crimson-dark">
+              Tư Liệu Đã Lưu Trong Triển Lãm (<span id="saved-total-count">0</span>)
+            </h3>
+          </div>
+          <p class="text-xs text-[#5B3A3E]">
+            Hỗ trợ xem lớn, <strong>Thay thế tệp</strong> trực tiếp hoặc <strong>Xóa</strong> khỏi bộ nhớ trình duyệt.
+          </p>
+        </div>
+
+        <!-- Input ẩn dùng cho chức năng Thay thế tệp trực tiếp -->
+        <input type="file" id="input-replace-file" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm" class="hidden" />
+
+        <!-- Bảng / Lưới quản lý tư liệu đã lưu -->
+        <div id="saved-media-manager-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FOOTER & THÔNG ĐIỆP KẾT THÚC ==================== -->
+  <footer class="bg-crimson-deep text-cream-ivory border-t-2 border-bronze relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Biểu tượng Hoa Sen vàng đồng -->
+        <div class="w-14 h-14 mx-auto mb-6 rounded-full bg-crimson border border-bronze/60 flex items-center justify-center shadow-gold">
+          <svg class="w-8 h-8 text-bronze-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M32 10C26 20 26 32 32 44C38 32 38 20 32 10Z" fill="rgba(223,190,119,0.22)"/>
+            <path d="M32 44C21 39 14 29 17 18C24 22 29 31 32 44Z"/>
+            <path d="M32 44C43 39 50 29 47 18C40 22 35 31 32 44Z"/>
+            <path d="M32 46C18 45 9 38 8 28C16 29 24 35 32 46Z"/>
+            <path d="M32 46C46 45 55 38 56 28C48 29 40 35 32 46Z"/>
+            <path d="M18 51C24 54 40 54 46 51" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Thông điệp kết thúc bắt buộc -->
+        <blockquote class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-bronze-light via-[#FFF0C2] to-bronze leading-snug mb-6">
+          “ÁO DÀI VIỆT NAM – NÉT ĐẸP TRUYỀN THỐNG, SỨC SỐNG VƯỢT THỜI GIAN”
+        </blockquote>
+
+        <p class="text-xs sm:text-sm text-cream/75 max-w-2xl mx-auto leading-relaxed mb-8">
+          Triển lãm số Di Sản Áo Dài Trong Kỷ Nguyên Số — Nơi kết nối ký ức di sản với công nghệ lưu trữ hiện đại, gìn giữ hồn cốt trang phục Việt cho các thế hệ mai sau.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-bronze-light/90 pt-6 border-t border-bronze/25">
+          <a href="#trang-chu" class="hover:text-cream-ivory transition-colors">Trang chủ</a>
+          <span>•</span>
+          <a href="#hanh-trinh-lich-su" class="hover:text-cream-ivory transition-colors">6 Giai đoạn lịch sử</a>
+          <span>•</span>
+          <a href="#bo-suu-tap" class="hover:text-cream-ivory transition-colors">Bộ sưu tập số</a>
+          <span>•</span>
+          <a href="#quan-ly-tu-lieu" class="hover:text-cream-ivory transition-colors">Quản lý tư liệu</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. LIGHTBOX / MODAL XEM KÍCH THƯỚC LỚN ==================== -->
+  <div id="media-lightbox" class="fixed inset-0 z-50 hidden bg-black/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <!-- Nút đóng Lightbox -->
+    <button type="button" id="lightbox-close" aria-label="Đóng cửa sổ xem lớn" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-11 h-11 rounded-full bg-crimson/90 hover:bg-crimson text-cream-ivory border border-bronze/50 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Nút chuyển Trước -->
+    <button type="button" id="lightbox-prev" aria-label="Tư liệu trước" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-dark hover:bg-crimson text-cream-ivory flex items-center justify-center transition-all cursor-pointer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Nút chuyển Tiếp theo -->
+    <button type="button" id="lightbox-next" aria-label="Tư liệu tiếp theo" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-dark hover:bg-crimson text-cream-ivory flex items-center justify-center transition-all cursor-pointer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Nội dung chính Lightbox -->
+    <div class="max-w-5xl w-full max-h-[92vh] flex flex-col bg-[#1F0408] border border-bronze/40 rounded-3xl overflow-hidden shadow-2xl">
+      <!-- Khung hiển thị ảnh hoặc video lớn -->
+      <div class="relative flex-1 bg-black flex items-center justify-center min-h-[260px] sm:min-h-[420px] max-h-[68vh] overflow-hidden">
+        <img id="lightbox-image" src="" alt="" class="hidden max-w-full max-h-[68vh] object-contain" />
+        <video id="lightbox-video" controls playsinline class="hidden max-w-full max-h-[68vh] w-full bg-black"></video>
+      </div>
+
+      <!-- Thanh điều khiển phát/tạm dừng tùy chỉnh cho video & thông tin chú giải -->
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-[#38060D] to-[#540B15] text-cream-ivory border-t border-bronze/30">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2.5">
+            <span id="lightbox-stage-badge" class="px-3 py-1 rounded-full bg-bronze/20 border border-bronze/50 text-bronze-light text-xs font-semibold">
+              Giai đoạn
+            </span>
+            <span id="lightbox-doc-name" class="text-xs text-cream/75 font-mono"></span>
+          </div>
+
+          <!-- Nút Phát / Tạm dừng tùy chỉnh khi xem video -->
+          <div id="lightbox-video-custom-controls" class="hidden items-center gap-2">
+            <button type="button" id="lightbox-toggle-play" class="px-4 py-1.5 rounded-full btn-gold-shimmer text-crimson-deep text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+              <span id="lightbox-play-icon">▶</span>
+              <span id="lightbox-play-text">Phát / Tạm dừng</span>
+            </button>
+          </div>
+        </div>
+
+        <h3 id="lightbox-title" class="font-serif text-xl sm:text-2xl font-bold text-cream-ivory mb-1.5"></h3>
+        <p id="lightbox-description" class="text-xs sm:text-sm text-cream/85 leading-relaxed max-h-20 overflow-y-auto"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. HỘP THOẠI XÁC NHẬN & THÔNG BÁO (KHÔNG DÙNG ALERT/CONFIRM) ==================== -->
+  <!-- Hộp thoại xác nhận xóa -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-ivory border-2 border-bronze rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-crimson flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 id="confirm-modal-title" class="font-serif text-xl font-bold text-crimson-dark mb-2">Xác nhận xóa tư liệu</h3>
+      <p id="confirm-modal-message" class="text-sm text-[#4B2C30] leading-relaxed mb-6">
+        Bạn có chắc chắn muốn xóa tư liệu này khỏi triển lãm số? Dữ liệu sẽ được xóa vĩnh viễn khỏi IndexedDB.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" id="confirm-cancel-btn" class="px-5 py-2.5 rounded-full border border-bronze/50 text-crimson-dark hover:bg-cream text-sm font-medium cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button type="button" id="confirm-ok-btn" class="px-5 py-2.5 rounded-full bg-crimson hover:bg-crimson-dark text-cream-ivory text-sm font-semibold shadow-md cursor-pointer">
+          Xác nhận xóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nổi góc dưới phải -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== 9. JAVASCRIPT HOÀN CHỈNH (INDEXEDDB + TRIỂN LÃM SỐ) ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * DỮ LIỆU 6 GIAI ĐOẠN LỊCH SỬ ÁO DÀI VIỆT NAM
+     * Bao gồm nội dung biên khảo sâu sắc, mốc thời gian, đặc điểm và minh họa SVG
+     * ============================================================================
+     */
+    const HISTORICAL_STAGES = [
+      {
+        id: 'giao-linh',
+        order: '01',
+        name: 'Áo giao lĩnh',
+        period: 'Thế kỷ XVII – đầu thế kỷ XVIII',
+        subtitle: 'Khởi nguồn trang phục truyền thống trang nghiêm & phóng khoáng',
+        summary: 'Áo giao lĩnh (còn gọi là áo tràng vạt) là tiền thân cổ xưa nhất của áo dài Việt Nam. Áo có thiết kế cổ chéo đắp vạt phải lên vạt trái, thân dài chấm gót, tay áo rộng rãi và thường thắt ngang lưng bằng dải lụa màu mềm mại, mặc cùng váy đụp đen bên trong.',
+        features: [
+          'Cổ áo giao nhau (giao lĩnh) tạo hình chữ Y thanh thoát trước ngực.',
+          'Thân áo suông rộng, không chít eo, tôn vinh vẻ đẹp đoan trang, kín đáo.',
+          'Chất liệu lụa tơ tằm, đũi hoặc vải gai dệt thủ công nhuộm màu tự nhiên.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#C59B47" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+            <!-- Dáng áo giao lĩnh cổ chéo & tay rộng -->
+            <path d="M112 58 L130 88 L148 58 L195 85 L212 155 L178 162 L166 115 L176 268 L84 268 L94 115 L82 162 L48 155 L65 85 Z" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <path d="M112 58 L145 112" stroke="#DFBE77" stroke-width="2.2"/>
+            <path d="M148 58 L125 94" stroke="#DFBE77" stroke-width="1.8"/>
+            <!-- Thắt lưng lụa vàng đồng -->
+            <rect x="92" y="138" width="76" height="10" rx="3" fill="#C59B47"/>
+            <path d="M126 148 L114 215 M136 148 L148 218" stroke="#DFBE77" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">THẾ KỶ XVII</text>
+          </svg>
+        `
+      },
+      {
+        id: 'tu-than',
+        order: '02',
+        name: 'Áo tứ thân',
+        period: 'Thế kỷ XVIII – đầu thế kỷ XX',
+        subtitle: 'Nét duyên mộc mạc, đằm thắm của người phụ nữ Kinh Bắc',
+        summary: 'Để thuận tiện cho lao động sản xuất và sinh hoạt thường nhật, người Việt đã cải biến áo giao lĩnh thành áo tứ thân. Áo gồm bốn vạt vải: hai vạt sau ghép liền theo sống lưng, hai vạt trước buông thả hoặc buộc thắt nút nhẹ nhàng trước bụng, để lộ chiếc yếm đào thắm duyên dáng.',
+        features: [
+          'Cấu trúc 4 tà áo tượng trưng cho tứ thân phụ mẫu (cha mẹ hai bên).',
+          'Kết hợp cùng yếm đào, khăn mỏ quạ, nón quai thao và thắt lưng bao xanh.',
+          'Tạo độ bay bổng, uyển chuyển theo từng bước đi trong lễ hội dân gian.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#C59B47" stroke-opacity="0.3"/>
+            <!-- Yếm đào bên trong -->
+            <path d="M114 76 L130 66 L146 76 L142 135 L118 135 Z" fill="#C59B47" fill-opacity="0.45" stroke="#DFBE77" stroke-width="1.5"/>
+            <!-- 4 tà áo tứ thân buộc vạt trước -->
+            <path d="M108 62 L72 86 L58 175 L82 180 L95 112 L82 268 L118 268 L126 145 L134 145 L142 268 L178 268 L165 112 L178 180 L202 175 L188 86 L152 62" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <!-- Nút buộc hai vạt trước -->
+            <circle cx="130" cy="142" r="7" fill="#DFBE77"/>
+            <path d="M126 146 L112 225 M134 146 L148 225" stroke="#DFBE77" stroke-width="2"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">THẾ KỶ XVIII - XX</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ngu-than',
+        order: '03',
+        name: 'Áo ngũ thân',
+        period: 'Từ năm 1744 – Triều Nguyễn',
+        subtitle: 'Chuẩn mực lễ nghi cung đình và đạo lý Ngũ thường phương Đông',
+        summary: 'Năm 1744, chúa Nguyễn Phúc Khoát ban hành sắc dụ định chế trang phục Đàng Trong, khai sinh chiếc áo ngũ thân cổ đứng cài khuy bên phải. Áo gồm 5 thân vải (4 thân ngoài tượng trưng cho tứ thân phụ mẫu và 1 thân con bên trong tượng trưng cho người mặc) cùng 5 chiếc khuy tượng trưng cho Nhân – Lễ – Nghĩa – Trí – Tín.',
+        features: [
+          'Cổ đứng kín đáo, cài khuy chạy dọc từ cổ xuống nách phải.',
+          'Form dáng suông rộng thanh lịch, tà áo dài quá đầu gối, ống tay vừa vặn.',
+          'Biểu tượng của sự chuẩn mực, văn hiến và quốc phục triều Nguyễn.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#C59B47" stroke-opacity="0.3"/>
+            <!-- Cổ đứng áo ngũ thân -->
+            <rect x="118" y="50" width="24" height="14" rx="3" fill="#C59B47" stroke="#DFBE77" stroke-width="1.5"/>
+            <!-- Thân áo ngũ thân 5 vạt & hàng khuy phải -->
+            <path d="M118 64 L74 88 L62 182 L84 186 L96 116 L86 268 L174 268 L164 116 L176 186 L198 182 L186 88 L142 64 Z" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <!-- Đường tà con & 5 khuy ngọc -->
+            <path d="M130 64 L162 94 L162 142" stroke="#DFBE77" stroke-width="1.6"/>
+            <circle cx="138" cy="70" r="2.3" fill="#DFBE77"/>
+            <circle cx="147" cy="79" r="2.3" fill="#DFBE77"/>
+            <circle cx="156" cy="88" r="2.3" fill="#DFBE77"/>
+            <circle cx="162" cy="105" r="2.3" fill="#DFBE77"/>
+            <circle cx="162" cy="124" r="2.3" fill="#DFBE77"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">NĂM 1744 - TRIỀU NGUYỄN</text>
+          </svg>
+        `
+      },
+      {
+        id: 'lemur-le-pho',
+        order: '04',
+        name: 'Áo dài Lemur và áo dài Lê Phổ',
+        period: 'Thập niên 1930',
+        subtitle: 'Cuộc cách tân giao thoa mỹ thuật Đông – Tây rực rỡ',
+        summary: 'Đầu thập niên 1930, họa sĩ Nguyễn Cát Tường (Lemur) đã cách tân áo ngũ thân thành áo dài hai tà ôm sát đường cong cơ thể, tay phồng, cổ lá sen hoặc cổ tim mang hơi thở Paris. Tiếp đó, danh họa Lê Phổ đã dung hòa tinh tế nét hiện đại của Lemur với vẻ đẹp truyền thống, đưa trở lại cổ đứng kín đáo và tà áo mềm mại chuẩn mực.',
+        features: [
+          'Chuyển từ 5 thân suông rộng sang 2 tà trước – sau ôm eo tôn dáng.',
+          'Áo dài Lemur phóng khoáng kiểu Tây; áo dài Lê Phổ thanh thoát, đài các.',
+          'Kết hợp quần lụa trắng ống rộng tạo nên hình ảnh thiếu nữ Hà thành kinh điển.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#C59B47" stroke-opacity="0.3"/>
+            <!-- Cổ áo cách tân thanh mảnh -->
+            <path d="M119 52 Q130 62 141 52 L143 65 Q130 72 117 65 Z" fill="#C59B47" stroke="#DFBE77" stroke-width="1.5"/>
+            <!-- Dáng chiết eo thắt đáy lưng ong thập niên 1930 -->
+            <path d="M117 65 L78 88 L66 185 L85 188 L98 118 C105 135 107 148 104 162 L88 272 L172 272 L156 162 C153 148 155 135 162 118 L175 188 L194 185 L182 88 L143 65 Z" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <!-- Đường chiết eo nghệ thuật -->
+            <path d="M107 146 Q130 154 153 146" stroke="#DFBE77" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">THẬP NIÊN 1930</text>
+          </svg>
+        `
+      },
+      {
+        id: 'raglan',
+        order: '05',
+        name: 'Áo dài Raglan',
+        period: 'Thập niên 1960',
+        subtitle: 'Bước đột phá kỹ thuật may đo hoàn hảo không nếp nhăn',
+        summary: 'Xuất hiện tại Sài Gòn vào thập niên 1960 bởi nhà may Dung (Đa Kao), áo dài Raglan khắc phục hoàn toàn nhược điểm nhăn nhúm ở vùng nách và vai của áo dài truyền thống. Đường ráp tay chéo từ cổ xuống nách giúp tà áo ôm khít tự nhiên theo chuyển động cánh tay, kết hợp hàng khuy bấm bên hông tinh tế.',
+        features: [
+          'Đường nối tay áo chéo góc 45 độ từ cổ xuống nách (kỹ thuật Raglan).',
+          'Ôm trọn bờ vai và vòng eo mượt mà, không tạo nếp gấp khi cử động.',
+          'Trở thành kiểu dáng tiêu chuẩn cho nữ sinh và phụ nữ Việt Nam suốt nhiều thập kỷ.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#C59B47" stroke-opacity="0.3"/>
+            <!-- Cổ cao thanh thoát -->
+            <rect x="120" y="48" width="20" height="16" rx="2" fill="#C59B47" stroke="#DFBE77" stroke-width="1.5"/>
+            <!-- Thân áo & đường ráp tay Raglan chéo từ cổ xuống nách -->
+            <path d="M120 64 L80 86 L68 188 L86 190 L98 118 C104 138 104 150 100 165 L86 274 L174 274 L160 165 C156 150 156 138 162 118 L174 190 L192 188 L180 86 L140 64 Z" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <!-- Hai đường chéo Raglan đặc trưng -->
+            <path d="M120 64 L98 118 M140 64 L162 118" stroke="#DFBE77" stroke-width="2.2"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">THẬP NIÊN 1960</text>
+          </svg>
+        `
+      },
+      {
+        id: 'hien-dai',
+        order: '06',
+        name: 'Áo dài hiện đại',
+        period: 'Từ cuối thế kỷ XX đến nay',
+        subtitle: 'Bản giao hưởng sáng tạo giữa di sản Việt và thời trang toàn cầu',
+        summary: 'Bước vào kỷ nguyên hội nhập và số hóa, áo dài hiện đại không ngừng biến hóa đa dạng về kiểu cổ (cổ thuyền, cổ tròn, cổ cách điệu), độ dài tà, phom dáng cách tân cùng kỹ thuật thêu tay, vẽ lụa, in 3D và chất liệu gấm, organza, tơ sen cao cấp. Áo dài tự tin tỏa sáng từ đời sống thường nhật đến các sân khấu nghệ thuật và ngoại giao quốc tế.',
+        features: [
+          'Đa dạng biến tấu: áo dài truyền thống chuẩn mực và áo dài cách tân năng động.',
+          'Ứng dụng nghệ thuật hội họa, đính kết thủ công và công nghệ thiết kế số.',
+          'Khẳng định vị thế biểu tượng văn hóa Việt Nam trường tồn cùng thời đại.'
+        ],
+        svgIllustration: `
+          <svg viewBox="0 0 260 320" class="w-full h-full" fill="none">
+            <rect width="260" height="320" rx="18" fill="#540B15"/>
+            <circle cx="130" cy="145" r="95" stroke="#DFBE77" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <!-- Dáng áo dài hiện đại bay bổng kết hợp họa tiết sen vàng -->
+            <path d="M118 54 Q130 66 142 54 L184 84 L196 184 L176 188 L162 118 C156 140 156 155 162 172 L182 272 L78 272 L98 172 C104 155 104 140 98 118 L84 188 L64 184 L76 84 Z" fill="#7A1422" stroke="#DFBE77" stroke-width="2"/>
+            <!-- Họa tiết hoa sen hiện đại trên tà áo -->
+            <path d="M130 175 C122 190 122 206 130 220 C138 206 138 190 130 175 Z" fill="#DFBE77" fill-opacity="0.7"/>
+            <path d="M130 220 C114 212 106 198 110 185 C120 192 126 204 130 220 Z" stroke="#DFBE77" stroke-width="1.5"/>
+            <path d="M130 220 C146 212 154 198 150 185 C140 192 134 204 130 220 Z" stroke="#DFBE77" stroke-width="1.5"/>
+            <text x="130" y="298" text-anchor="middle" fill="#DFBE77" font-family="serif" font-size="13" letter-spacing="2">THẾ KỶ XXI - NAY</text>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * QUẢN LÝ CƠ SỞ DỮ LIỆU INDEXEDDB (AoDaiExhibitionDB)
+     * Lưu trữ vĩnh viễn Blob hình ảnh, Blob video và Ảnh bìa tùy chỉnh
+     * ============================================================================
+     */
+    const DB_NAME = 'AoDaiExhibitionDB';
+    const DB_VERSION = 1;
+    const STORE_MEDIA = 'media_items';
+    const STORE_SETTINGS = 'exhibition_settings';
+
+    let dbInstance = null;
+
+    // Theo dõi các ObjectURL đã tạo để thu hồi (revokeObjectURL) khi cần, tránh rò rỉ bộ nhớ
+    const activeObjectUrls = new Set();
+
+    function createTrackedUrl(blob) {
+      if (!blob) return '';
+      const url = URL.createObjectURL(blob);
+      activeObjectUrls.add(url);
+      return url;
+    }
+
+    function revokeAllTrackedUrls() {
+      activeObjectUrls.forEach(url => {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      });
+      activeObjectUrls.clear();
+    }
+
+    // Khởi tạo / Mở kết nối IndexedDB
+    function initDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) {
+          resolve(dbInstance);
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          // Kho lưu trữ tư liệu hình ảnh & video
+          if (!db.objectStoreNames.contains(STORE_MEDIA)) {
+            const mediaStore = db.createObjectStore(STORE_MEDIA, { keyPath: 'id' });
+            mediaStore.createIndex('stageId', 'stageId', { unique: false });
+            mediaStore.createIndex('mediaType', 'mediaType', { unique: false });
+            mediaStore.createIndex('createdAt', 'createdAt', { unique: false });
+          }
+          // Kho lưu trữ cấu hình (ảnh bìa trang chủ)
+          if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
+            db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
+          }
+        };
+
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+
+        request.onerror = (event) => {
+          reject(event.target.error || new Error('Không thể mở cơ sở dữ liệu IndexedDB.'));
+        };
+      });
+    }
+
+    // Lấy toàn bộ tư liệu từ IndexedDB (sắp xếp mới nhất lên đầu)
+    async function getAllMediaFromDB() {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_MEDIA, 'readonly');
+        const store = tx.objectStore(STORE_MEDIA);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const list = req.result || [];
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          resolve(list);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Thêm hoặc cập nhật một tư liệu vào IndexedDB
+    async function saveMediaItemToDB(item) {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_MEDIA, 'readwrite');
+        const store = tx.objectStore(STORE_MEDIA);
+        const req = store.put(item);
+        req.onsuccess = () => resolve(item);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Xóa một tư liệu theo ID khỏi IndexedDB
+    async function deleteMediaItemFromDB(id) {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_MEDIA, 'readwrite');
+        const store = tx.objectStore(STORE_MEDIA);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Lưu / Lấy / Xóa Ảnh bìa trang chủ trong IndexedDB
+    async function saveHeroCoverToDB(blob) {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SETTINGS, 'readwrite');
+        const store = tx.objectStore(STORE_SETTINGS);
+        const req = store.put({ key: 'hero_cover', blob, updatedAt: Date.now() });
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getHeroCoverFromDB() {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SETTINGS, 'readonly');
+        const store = tx.objectStore(STORE_SETTINGS);
+        const req = store.get('hero_cover');
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteHeroCoverFromDB() {
+      const db = await initDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SETTINGS, 'readwrite');
+        const store = tx.objectStore(STORE_SETTINGS);
+        const req = store.delete('hero_cover');
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * TRẠNG THÁI ỨNG DỤNG & CÁC HÀM TIỆN ÍCH
+     * ============================================================================
+     */
+    const appState = {
+      savedMedia: [],       // Danh sách tư liệu đã lưu trong IndexedDB
+      stagingItems: [],     // Danh sách tệp đang xem trước trước khi nhấn Lưu
+      preferredStageId: 'giao-linh', // Giai đoạn mặc định khi nhấn "+ Thêm tư liệu" từ phòng trưng bày
+      galleryStageFilter: 'all',
+      galleryTypeFilter: 'all',
+      lightboxList: [],     // Danh sách tư liệu hiện hành trong Lightbox
+      lightboxIndex: 0,
+      replacingItemId: null // ID tư liệu đang được chọn để thay thế tệp
+    };
+
+    const ALLOWED_IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+    const ALLOWED_VIDEO_EXTS = ['mp4', 'webm'];
+
+    function getFileExtension(fileName) {
+      const parts = (fileName || '').split('.');
+      return parts.length > 1 ? parts.pop().toLowerCase() : '';
+    }
+
+    function getStageNameById(stageId) {
+      const found = HISTORICAL_STAGES.find(s => s.id === stageId);
+      return found ? found.name : 'Áo dài Việt Nam';
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Hiển thị thông báo Toast sang trọng
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      const isWarn = type === 'warning';
+
+      toast.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-2xl shadow-2xl border backdrop-blur-xl transition-all duration-300 transform translate-y-2 opacity-0 ${
+        isError
+          ? 'bg-[#450710]/95 border-red-400/50 text-cream-ivory'
+          : isWarn
+            ? 'bg-[#4A3208]/95 border-bronze text-cream-ivory'
+            : 'bg-[#2B060C]/95 border-bronze text-cream-ivory'
+      }`;
+
+      toast.innerHTML = `
+        <span class="mt-0.5 text-bronze-light font-bold text-base">${isError ? '✕' : isWarn ? '!' : '✦'}</span>
+        <div class="text-xs sm:text-sm leading-relaxed flex-1">${escapeHTML(message)}</div>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 350);
+      }, 4200);
+    }
+
+    // Cập nhật thanh tiến trình thực tế
+    function updateProgressBar(percent, label) {
+      const wrapper = document.getElementById('upload-progress-wrapper');
+      const bar = document.getElementById('upload-progress-bar');
+      const pctText = document.getElementById('upload-progress-percent');
+      const lblText = document.getElementById('upload-progress-label');
+
+      wrapper.classList.remove('hidden');
+      const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+      bar.style.width = clamped + '%';
+      pctText.textContent = clamped + '%';
+      if (label) lblText.textContent = label;
+
+      if (clamped >= 100) {
+        setTimeout(() => {
+          wrapper.classList.add('hidden');
+          bar.style.width = '0%';
+        }, 1200);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * QUẢN LÝ ẢNH BÌA TRANG CHỦ (TẢI LÊN & LƯU VÀO INDEXEDDB)
+     * ============================================================================
+     */
+    async function loadHeroCoverFromStorage() {
+      try {
+        const coverBlob = await getHeroCoverFromDB();
+        const imgEl = document.getElementById('hero-custom-cover');
+        const defaultArt = document.getElementById('hero-default-art');
+        const resetBtn = document.getElementById('btn-reset-cover');
+
+        if (coverBlob) {
+          const url = createTrackedUrl(coverBlob);
+          imgEl.src = url;
+          imgEl.classList.remove('hidden');
+          defaultArt.classList.add('hidden');
+          resetBtn.classList.remove('hidden');
+          resetBtn.classList.add('inline-flex');
+        } else {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          defaultArt.classList.remove('hidden');
+          resetBtn.classList.add('hidden');
+          resetBtn.classList.remove('inline-flex');
+        }
+      } catch (err) {
+        console.error('Lỗi tải ảnh bìa:', err);
+      }
+    }
+
+    function setupHeroCoverEvents() {
+      const btnUpload = document.getElementById('btn-upload-cover');
+      const btnReset = document.getElementById('btn-reset-cover');
+      const inputCover = document.getElementById('cover-upload-input');
+
+      btnUpload.addEventListener('click', () => inputCover.click());
+
+      inputCover.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const ext = getFileExtension(file.name);
+        if (!ALLOWED_IMAGE_EXTS.includes(ext)) {
+          showToast('Ảnh bìa chỉ hỗ trợ định dạng JPG, JPEG, PNG hoặc WEBP.', 'error');
+          inputCover.value = '';
+          return;
+        }
+
+        try {
+          await saveHeroCoverToDB(file);
+          await loadHeroCoverFromStorage();
+          showToast('Đã cập nhật và lưu ảnh bìa triển lãm thành công!');
+        } catch (err) {
+          showToast('Không thể lưu ảnh bìa: ' + err.message, 'error');
+        }
+        inputCover.value = '';
+      });
+
+      btnReset.addEventListener('click', async () => {
+        try {
+          await deleteHeroCoverFromDB();
+          await loadHeroCoverFromStorage();
+          showToast('Đã khôi phục ảnh bìa nghệ thuật mặc định.');
+        } catch (err) {
+          showToast('Lỗi khi khôi phục ảnh bìa.', 'error');
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * RENDER 6 GIAI ĐOẠN LỊCH SỬ ÁO DÀI + TƯ LIỆU TƯƠNG ỨNG CỦA TỪNG GIAI ĐOẠN
+     * ============================================================================
+     */
+    function renderHistoricalStages() {
+      const container = document.getElementById('stages-container');
+      container.innerHTML = '';
+
+      HISTORICAL_STAGES.forEach((stage, index) => {
+        const stageMedia = appState.savedMedia.filter(m => m.stageId === stage.id);
+        const isReversed = index % 2 === 1;
+
+        const article = document.createElement('article');
+        article.id = `stage-${stage.id}`;
+        article.className = 'bg-cream-ivory rounded-3xl gold-border-frame shadow-museum overflow-hidden reveal-on-scroll is-visible';
+
+        // HTML hiển thị danh sách hình ảnh & video thuộc giai đoạn này
+        let mediaGridHTML = '';
+        if (stageMedia.length === 0) {
+          mediaGridHTML = `
+            <div class="rounded-2xl border border-dashed border-bronze/45 bg-cream/60 p-6 text-center">
+              <p class="text-xs sm:text-sm text-[#5B3A3E] mb-3">
+                Chưa có tư liệu hình ảnh hoặc video nào được tải lên cho giai đoạn <strong>${escapeHTML(stage.name)}</strong>.
+              </p>
+              <button type="button" data-add-for-stage="${stage.id}" class="btn-add-for-stage inline-flex items-center gap-2 px-4 py-2 rounded-full bg-crimson hover:bg-crimson-dark text-cream-ivory text-xs font-semibold transition-all cursor-pointer">
+                <span>+ Thêm tư liệu cho giai đoạn này</span>
+              </button>
+            </div>
+          `;
+        } else {
+          const cards = stageMedia.map(item => {
+            const mediaUrl = createTrackedUrl(item.blob);
+            const isVideo = item.mediaType === 'video';
+            return `
+              <div class="group bg-white rounded-2xl border border-bronze/35 overflow-hidden shadow-sm hover:shadow-gold transition-all flex flex-col">
+                <div class="relative aspect-[16/10] bg-crimson-deep overflow-hidden cursor-pointer" data-open-lightbox-id="${item.id}">
+                  ${isVideo
+                    ? `<video src="${mediaUrl}" muted playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>
+                       <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                         <span class="w-11 h-11 rounded-full bg-crimson/90 border border-bronze-light text-cream-ivory flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">▶</span>
+                       </div>`
+                    : `<img src="${mediaUrl}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+                  }
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-crimson-deep/85 text-bronze-light border border-bronze/40">
+                    ${isVideo ? 'VIDEO' : 'HÌNH ẢNH'}
+                  </span>
+                </div>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h5 class="font-serif font-bold text-sm sm:text-base text-crimson-dark line-clamp-1 mb-1">${escapeHTML(item.title)}</h5>
+                    <p class="text-xs text-[#5B3A3E] line-clamp-2">${escapeHTML(item.description || 'Tư liệu trưng bày thuộc giai đoạn ' + stage.name)}</p>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-bronze/20 flex items-center justify-between text-[11px] text-bronze-dark">
+                    <span class="truncate max-w-[65%]">${escapeHTML(item.docName)}</span>
+                    <button type="button" data-open-lightbox-id="${item.id}" class="font-semibold text-crimson hover:underline cursor-pointer">Xem lớn →</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          mediaGridHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${cards}
+            </div>
+          `;
+        }
+
+        article.innerHTML = `
+          <div class="p-6 sm:p-10">
+            <!-- Phần giới thiệu lịch sử & minh họa nghệ thuật -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-4 ${isReversed ? 'lg:order-2' : ''}">
+                <div class="aspect-[13/16] max-w-[280px] mx-auto rounded-2xl overflow-hidden shadow-xl border border-bronze/50">
+                  ${stage.svgIllustration}
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 ${isReversed ? 'lg:order-1' : ''}">
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-crimson text-bronze-light font-serif font-bold text-xs tracking-wider">
+                    GIAI ĐOẠN ${stage.order}
+                  </span>
+                  <span class="text-xs sm:text-sm font-semibold text-bronze-dark uppercase tracking-wider">
+                    ${escapeHTML(stage.period)}
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-crimson-dark mb-2">
+                  ${escapeHTML(stage.name)}
+                </h3>
+                <p class="font-display italic text-lg sm:text-xl text-bronze-dark mb-4">
+                  “${escapeHTML(stage.subtitle)}”
+                </p>
+
+                <p class="text-sm sm:text-base text-[#3A1E22] leading-relaxed mb-5">
+                  ${escapeHTML(stage.summary)}
+                </p>
+
+                <div class="bg-cream/80 rounded-2xl p-4 sm:p-5 border border-bronze/30 mb-5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-crimson mb-2.5">Đặc điểm nhận diện tiêu biểu:</h4>
+                  <ul class="space-y-2">
+                    ${stage.features.map(f => `
+                      <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#4B2C30]">
+                        <span class="text-bronze-dark font-bold mt-0.5">✦</span>
+                        <span>${escapeHTML(f)}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs font-medium text-[#5B3A3E]">
+                    Hiện có <strong class="text-crimson">${stageMedia.length}</strong> tư liệu số trong phòng trưng bày này
+                  </span>
+                  <button type="button" data-add-for-stage="${stage.id}" class="btn-add-for-stage inline-flex items-center gap-2 px-4 py-2 rounded-full border border-crimson text-crimson hover:bg-crimson hover:text-cream-ivory text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Thêm tư liệu cho giai đoạn này</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Khu vực trưng bày hình ảnh & video của riêng giai đoạn -->
+            <div class="mt-8 pt-7 border-t border-bronze/30">
+              <h4 class="font-serif text-lg font-bold text-crimson-dark mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                Tư Liệu Hình Ảnh & Video Giai Đoạn ${escapeHTML(stage.name)}
+              </h4>
+              ${mediaGridHTML}
+            </div>
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+
+      // Gắn sự kiện nút "+ Thêm tư liệu cho giai đoạn này"
+      document.querySelectorAll('.btn-add-for-stage').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetStage = btn.getAttribute('data-add-for-stage');
+          appState.preferredStageId = targetStage;
+          const uploadSection = document.getElementById('quan-ly-tu-lieu');
+          uploadSection.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Đã chọn sẵn giai đoạn "${getStageNameById(targetStage)}". Hãy tải ảnh hoặc video lên!`);
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * RENDER BỘ SƯU TẬP HÌNH ẢNH & VIDEO (GALLERY)
+     * ============================================================================
+     */
+    function renderGallery() {
+      const imagesWrapper = document.getElementById('gallery-images-wrapper');
+      const videosWrapper = document.getElementById('gallery-videos-wrapper');
+      const imagesGrid = document.getElementById('gallery-images-grid');
+      const videosGrid = document.getElementById('gallery-videos-grid');
+      const imageBadge = document.getElementById('image-count-badge');
+      const videoBadge = document.getElementById('video-count-badge');
+
+      // Lọc theo giai đoạn
+      const stageFiltered = appState.galleryStageFilter === 'all'
+        ? appState.savedMedia
+        : appState.savedMedia.filter(item => item.stageId === appState.galleryStageFilter);
+
+      const images = stageFiltered.filter(item => item.mediaType === 'image');
+      const videos = stageFiltered.filter(item => item.mediaType === 'video');
+
+      imageBadge.textContent = `${images.length} hình ảnh`;
+      videoBadge.textContent = `${videos.length} video`;
+
+      // Ẩn/hiện khu vực theo bộ lọc định dạng
+      imagesWrapper.classList.toggle('hidden', appState.galleryTypeFilter === 'video');
+      videosWrapper.classList.toggle('hidden', appState.galleryTypeFilter === 'image');
+
+      // Render Thư viện Hình ảnh
+      if (images.length === 0) {
+        imagesGrid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-dashed border-bronze/45 bg-cream/50 p-10 text-center">
+            <p class="font-serif text-lg text-crimson-dark font-semibold mb-1">Chưa có hình ảnh nào trong mục lọc này</p>
+            <p class="text-xs sm:text-sm text-[#5B3A3E] mb-4">Hãy xuống mục "Quản lý tư liệu triển lãm" để tải lên các hình ảnh áo dài sắc nét.</p>
+            <a href="#quan-ly-tu-lieu" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson text-cream-ivory text-xs sm:text-sm font-semibold hover:bg-crimson-dark transition-all">
+              Tải hình ảnh lên ngay
+            </a>
+          </div>
+        `;
+      } else {
+        imagesGrid.innerHTML = images.map(item => {
+          const url = createTrackedUrl(item.blob);
+          return `
+            <div class="group bg-white rounded-3xl border border-bronze/35 overflow-hidden shadow-sm hover:shadow-museum transition-all flex flex-col">
+              <div class="relative aspect-[4/3] bg-crimson-deep overflow-hidden cursor-pointer" data-open-lightbox-id="${item.id}">
+                <img src="${url}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
+                  <span class="text-xs font-medium text-cream-ivory bg-crimson/90 px-3 py-1 rounded-full">Nhấn để phóng to</span>
+                </div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-crimson-deep/85 text-bronze-light border border-bronze/40 backdrop-blur-md">
+                  ${escapeHTML(getStageNameById(item.stageId))}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[11px] font-mono text-bronze-dark mb-1">${escapeHTML(item.docName)}</div>
+                  <h4 class="font-serif text-lg sm:text-xl font-bold text-crimson-dark mb-2 line-clamp-1">${escapeHTML(item.title)}</h4>
+                  <p class="text-xs sm:text-sm text-[#4B2C30] line-clamp-2 leading-relaxed">${escapeHTML(item.description || 'Hiện vật hình ảnh lưu trữ tại bảo tàng số Di Sản Áo Dài Việt Nam.')}</p>
+                </div>
+                <button type="button" data-open-lightbox-id="${item.id}" class="mt-4 w-full py-2.5 rounded-xl bg-cream hover:bg-crimson text-crimson-dark hover:text-cream-ivory text-xs font-semibold transition-colors cursor-pointer">
+                  Xem kích thước lớn
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Thư viện Video (có nút Phát / Tạm dừng trực tiếp + mở Lightbox lớn)
+      if (videos.length === 0) {
+        videosGrid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-dashed border-bronze/45 bg-cream/50 p-10 text-center">
+            <p class="font-serif text-lg text-crimson-dark font-semibold mb-1">Chưa có video tư liệu nào trong mục lọc này</p>
+            <p class="text-xs sm:text-sm text-[#5B3A3E] mb-4">Hỗ trợ tải lên video MP4, WEBM trình diễn và giới thiệu di sản áo dài.</p>
+            <a href="#quan-ly-tu-lieu" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-gold-shimmer text-crimson-deep text-xs sm:text-sm font-semibold">
+              Tải video lên ngay
+            </a>
+          </div>
+        `;
+      } else {
+        videosGrid.innerHTML = videos.map(item => {
+          const url = createTrackedUrl(item.blob);
+          return `
+            <div class="group bg-white rounded-3xl border border-bronze/35 overflow-hidden shadow-sm hover:shadow-museum transition-all flex flex-col">
+              <div class="relative aspect-video bg-black overflow-hidden">
+                <video id="gallery-vid-${item.id}" src="${url}" playsinline preload="metadata" class="w-full h-full object-cover cursor-pointer" data-open-lightbox-id="${item.id}"></video>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-crimson-deep/85 text-bronze-light border border-bronze/40 backdrop-blur-md pointer-events-none">
+                  ${escapeHTML(getStageNameById(item.stageId))}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[11px] font-mono text-bronze-dark mb-1">${escapeHTML(item.docName)}</div>
+                  <h4 class="font-serif text-lg sm:text-xl font-bold text-crimson-dark mb-2 line-clamp-1">${escapeHTML(item.title)}</h4>
+                  <p class="text-xs sm:text-sm text-[#4B2C30] line-clamp-2 leading-relaxed">${escapeHTML(item.description || 'Video tư liệu lưu trữ tại bảo tàng số Di Sản Áo Dài Việt Nam.')}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-bronze/20 flex items-center gap-2">
+                  <button type="button" data-toggle-inline-video="gallery-vid-${item.id}" class="flex-1 py-2.5 px-3 rounded-xl bg-cream hover:bg-bronze/25 text-crimson-dark text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                    <span>▶ / ❚❚</span>
+                    <span>Phát / Tạm dừng</span>
+                  </button>
+                  <button type="button" data-open-lightbox-id="${item.id}" class="py-2.5 px-3.5 rounded-xl bg-crimson hover:bg-crimson-dark text-cream-ivory text-xs font-semibold transition-colors cursor-pointer">
+                    Phóng to
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * RENDER DANH SÁCH QUẢN LÝ TƯ LIỆU ĐÃ LƯU (XEM / THAY THẾ / XÓA)
+     * ============================================================================
+     */
+    function renderSavedMediaManager() {
+      const listEl = document.getElementById('saved-media-manager-list');
+      const countEl = document.getElementById('saved-total-count');
+      const heroStatEl = document.getElementById('hero-stat-media');
+
+      const total = appState.savedMedia.length;
+      countEl.textContent = total;
+      heroStatEl.textContent = total < 10 ? `0${total}` : `${total}`;
+
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full text-center py-10 px-4 bg-cream/60 rounded-2xl border border-dashed border-bronze/40">
+            <p class="text-sm text-[#5B3A3E]">
+              Kho lưu trữ IndexedDB hiện chưa có tư liệu nào. Hãy chọn ảnh hoặc video ở khung phía trên và nhấn <strong>"LƯU TƯ LIỆU VÀO TRIỂN LÃM"</strong>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.savedMedia.map(item => {
+        const url = createTrackedUrl(item.blob);
+        const isVideo = item.mediaType === 'video';
+        return `
+          <div class="bg-white rounded-2xl border border-bronze/40 overflow-hidden shadow-sm flex flex-col">
+            <div class="relative aspect-[16/10] bg-crimson-deep overflow-hidden">
+              ${isVideo
+                ? `<video src="${url}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>`
+                : `<img src="${url}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />`
+              }
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-crimson text-cream-ivory">
+                  ${isVideo ? 'VIDEO' : 'ẢNH'}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-black/75 text-bronze-light">
+                  ${escapeHTML(getStageNameById(item.stageId))}
+                </span>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-cream text-[10px] font-mono">
+                ${formatFileSize(item.fileSize)}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-mono text-bronze-dark truncate mb-0.5">${escapeHTML(item.docName)}</div>
+                <h4 class="font-serif font-bold text-base text-crimson-dark line-clamp-1 mb-1">${escapeHTML(item.title)}</h4>
+                <p class="text-xs text-[#5B3A3E] line-clamp-2">${escapeHTML(item.description || 'Không có mô tả bổ sung.')}</p>
+              </div>
+
+              <!-- 3 nút chức năng thực tế: Xem lớn / Thay thế / Xóa -->
+              <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-bronze/25">
+                <button type="button" data-open-lightbox-id="${item.id}" class="py-2 px-2 rounded-xl bg-cream hover:bg-bronze/25 text-crimson-dark text-xs font-semibold transition-colors cursor-pointer">
+                  Xem lớn
+                </button>
+                <button type="button" data-replace-id="${item.id}" class="py-2 px-2 rounded-xl bg-amber-100/80 hover:bg-bronze text-crimson-deep text-xs font-semibold transition-colors cursor-pointer">
+                  Thay thế
+                </button>
+                <button type="button" data-delete-id="${item.id}" class="py-2 px-2 rounded-xl bg-red-50 hover:bg-crimson text-crimson hover:text-cream-ivory text-xs font-semibold transition-colors cursor-pointer">
+                  Xóa
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * KHU VỰC XEM TRƯỚC TRƯỚC KHI LƯU (STAGING AREA)
+     * ============================================================================
+     */
+    function renderStagingArea() {
+      const section = document.getElementById('staging-section');
+      const listEl = document.getElementById('staging-items-list');
+      const countEl = document.getElementById('staging-count');
+
+      const count = appState.stagingItems.length;
+      countEl.textContent = count;
+
+      if (count === 0) {
+        section.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+
+      listEl.innerHTML = appState.stagingItems.map((item, idx) => {
+        const previewUrl = createTrackedUrl(item.file);
+        const isVideo = item.mediaType === 'video';
+
+        const stageOptions = HISTORICAL_STAGES.map(s => `
+          <option value="${s.id}" ${item.stageId === s.id ? 'selected' : ''}>
+            ${escapeHTML(s.order)}. ${escapeHTML(s.name)} (${escapeHTML(s.period)})
+          </option>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-bronze/45 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Khung xem trước ảnh / video -->
+            <div class="lg:col-span-5">
+              <div class="relative aspect-video rounded-xl overflow-hidden bg-crimson-deep border border-bronze/40">
+                ${isVideo
+                  ? `<video id="staging-vid-${item.tempId}" src="${previewUrl}" controls playsinline class="w-full h-full object-contain bg-black"></video>`
+                  : `<img src="${previewUrl}" alt="Xem trước tư liệu" class="w-full h-full object-contain bg-[#1C0408]" />`
+                }
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-crimson text-cream-ivory shadow">
+                  ${isVideo ? 'VIDEO XEM TRƯỚC' : 'HÌNH ẢNH XEM TRƯỚC'}
+                </span>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-xs text-[#5B3A3E]">
+                <span class="truncate max-w-[70%] font-mono">${escapeHTML(item.file.name)}</span>
+                <span>${formatFileSize(item.file.size)}</span>
+              </div>
+              ${isVideo ? `
+                <button type="button" data-toggle-inline-video="staging-vid-${item.tempId}" class="mt-2 w-full py-2 rounded-xl bg-cream hover:bg-bronze/25 text-crimson-dark text-xs font-semibold cursor-pointer">
+                  ▶ / ❚❚ Phát hoặc Tạm dừng video xem trước
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Form nhập thông tin metadata của tư liệu -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-crimson">Tư liệu #${idx + 1}</span>
+                <button type="button" data-remove-staging="${item.tempId}" class="text-xs font-semibold text-red-700 hover:text-crimson hover:underline cursor-pointer">
+                  ✕ Gỡ khỏi danh sách chờ
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-crimson-dark mb-1">Tên tư liệu (Mã / Tên lưu trữ) *</label>
+                  <input type="text" data-staging-field="docName" data-temp-id="${item.tempId}" value="${escapeHTML(item.docName)}" placeholder="VD: TL-AD-01" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-ivory border border-bronze/50 text-sm focus:outline-none focus:border-crimson" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-crimson-dark mb-1">Thuộc giai đoạn lịch sử *</label>
+                  <select data-staging-field="stageId" data-temp-id="${item.tempId}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-ivory border border-bronze/50 text-sm focus:outline-none focus:border-crimson">
+                    ${stageOptions}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-crimson-dark mb-1">Tiêu đề trưng bày *</label>
+                <input type="text" data-staging-field="title" data-temp-id="${item.tempId}" value="${escapeHTML(item.title)}" placeholder="Nhập tiêu đề trang trọng cho tư liệu..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-ivory border border-bronze/50 text-sm focus:outline-none focus:border-crimson" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-crimson-dark mb-1">Mô tả chi tiết tư liệu</label>
+                <textarea rows="2" data-staging-field="description" data-temp-id="${item.tempId}" placeholder="Ghi chú về niên đại, chất liệu, hoa văn, bối cảnh chụp/quay..." class="w-full px-3.5 py-2 rounded-xl bg-cream-ivory border border-bronze/50 text-sm focus:outline-none focus:border-crimson">${escapeHTML(item.description)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * XỬ LÝ NẠP FILE VÀO HÀNG ĐỢI XEM TRƯỚC & LƯU VÀO INDEXEDDB
+     * ============================================================================
+     */
+    function handleIncomingFiles(fileList, expectedType = 'any') {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      let addedCount = 0;
+      let rejectedCount = 0;
+
+      updateProgressBar(15, 'Đang kiểm tra định dạng tệp...');
+
+      files.forEach((file, index) => {
+        const ext = getFileExtension(file.name);
+        const isImage = ALLOWED_IMAGE_EXTS.includes(ext);
+        const isVideo = ALLOWED_VIDEO_EXTS.includes(ext);
+
+        if (expectedType === 'image' && !isImage) {
+          rejectedCount++;
+          return;
+        }
+        if (expectedType === 'video' && !isVideo) {
+          rejectedCount++;
+          return;
+        }
+        if (!isImage && !isVideo) {
+          rejectedCount++;
+          return;
+        }
+
+        const baseName = file.name.replace(/\.[^/.]+$/, '');
+        appState.stagingItems.push({
+          tempId: 'stg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+          file,
+          mediaType: isVideo ? 'video' : 'image',
+          docName: baseName,
+          title: baseName.replace(/[-_]+/g, ' '),
+          stageId: appState.preferredStageId || 'giao-linh',
+          description: ''
+        });
+        addedCount++;
+
+        const pct = 20 + ((index + 1) / files.length) * 80;
+        updateProgressBar(pct, `Đang tạo bản xem trước (${index + 1}/${files.length})...`);
+      });
+
+      if (rejectedCount > 0) {
+        showToast(
+          `Có ${rejectedCount} tệp không đúng định dạng quy định (Ảnh: JPG, JPEG, PNG, WEBP | Video: MP4, WEBM) đã được bỏ qua.`,
+          'warning'
+        );
+      }
+
+      if (addedCount > 0) {
+        renderStagingArea();
+        showToast(`Đã nạp ${addedCount} tư liệu vào khu vực xem trước. Hãy nhập thông tin và nhấn "LƯU TƯ LIỆU".`);
+        document.getElementById('staging-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Lưu toàn bộ tư liệu trong Staging vào IndexedDB
+    async function commitStagingToDatabase() {
+      if (appState.stagingItems.length === 0) return;
+
+      const total = appState.stagingItems.length;
+      updateProgressBar(5, `Đang chuẩn bị lưu ${total} tư liệu vào IndexedDB...`);
+
+      try {
+        for (let i = 0; i < total; i++) {
+          const stg = appState.stagingItems[i];
+          const record = {
+            id: 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9),
+            docName: (stg.docName || stg.file.name).trim(),
+            title: (stg.title || stg.file.name).trim(),
+            stageId: stg.stageId || 'giao-linh',
+            description: (stg.description || '').trim(),
+            mediaType: stg.mediaType,
+            mimeType: stg.file.type || (stg.mediaType === 'video' ? 'video/mp4' : 'image/jpeg'),
+            fileSize: stg.file.size,
+            blob: stg.file,
+            createdAt: Date.now() + i
+          };
+
+          await saveMediaItemToDB(record);
+          const pct = Math.round(((i + 1) / total) * 100);
+          updateProgressBar(pct, `Đang ghi vào bộ nhớ trình duyệt (${i + 1}/${total})...`);
+        }
+
+        appState.stagingItems = [];
+        renderStagingArea();
+        await refreshAllExhibitionViews();
+        showToast(`Đã lưu thành công ${total} tư liệu vào triển lãm số!`);
+      } catch (err) {
+        console.error('Lỗi lưu IndexedDB:', err);
+        showToast('Có lỗi xảy ra khi lưu tư liệu vào IndexedDB: ' + err.message, 'error');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * LIGHTBOX XEM KÍCH THƯỚC LỚN (HỖ TRỢ ẢNH, VIDEO CÓ NÚT PHÁT/TẠM DỪNG & CHUYỂN TỆP)
+     * ============================================================================
+     */
+    function openLightboxById(mediaId) {
+      if (appState.savedMedia.length === 0) return;
+      appState.lightboxList = [...appState.savedMedia];
+      const idx = appState.lightboxList.findIndex(m => m.id === mediaId);
+      appState.lightboxIndex = idx >= 0 ? idx : 0;
+
+      renderLightboxContent();
+      const modal = document.getElementById('media-lightbox');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightboxContent() {
+      const item = appState.lightboxList[appState.lightboxIndex];
+      if (!item) return;
+
+      const imgEl = document.getElementById('lightbox-image');
+      const vidEl = document.getElementById('lightbox-video');
+      const customVidControls = document.getElementById('lightbox-video-custom-controls');
+
+      // Dừng video cũ trước khi chuyển
+      vidEl.pause();
+      vidEl.removeAttribute('src');
+      vidEl.load();
+
+      const url = createTrackedUrl(item.blob);
+
+      if (item.mediaType === 'video') {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        customVidControls.classList.remove('hidden');
+        customVidControls.classList.add('flex');
+        vidEl.src = url;
+      } else {
+        vidEl.classList.add('hidden');
+        customVidControls.classList.add('hidden');
+        customVidControls.classList.remove('flex');
+        imgEl.classList.remove('hidden');
+        imgEl.src = url;
+        imgEl.alt = item.title;
+      }
+
+      document.getElementById('lightbox-stage-badge').textContent = getStageNameById(item.stageId);
+      document.getElementById('lightbox-doc-name').textContent = `${item.docName} (${appState.lightboxIndex + 1}/${appState.lightboxList.length})`;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-description').textContent = item.description || 'Tư liệu di sản được lưu trữ tại Bảo tàng số Áo Dài Việt Nam.';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('media-lightbox');
+      const vidEl = document.getElementById('lightbox-video');
+      vidEl.pause();
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * ============================================================================
+     * HỘP THOẠI XÁC NHẬN XÓA TƯ LIỆU
+     * ============================================================================
+     */
+    function askDeleteConfirmation(item) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        const msgEl = document.getElementById('confirm-modal-message');
+        const okBtn = document.getElementById('confirm-ok-btn');
+        const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+        msgEl.innerHTML = `Bạn có chắc chắn muốn xóa tư liệu <strong>"${escapeHTML(item.title)}"</strong> khỏi triển lãm số? Thao tác này sẽ xóa vĩnh viễn tệp khỏi bộ nhớ IndexedDB.`;
+        modal.classList.remove('hidden');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          resolve(result);
+        };
+
+        const onOk = () => cleanup(true);
+        const onCancel = () => cleanup(false);
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * ĐỒNG BỘ & LÀM MỚI TOÀN BỘ GIAO DIỆN TRIỂN LÃM TỪ INDEXEDDB
+     * ============================================================================
+     */
+    async function refreshAllExhibitionViews() {
+      revokeAllTrackedUrls();
+      await loadHeroCoverFromStorage();
+      appState.savedMedia = await getAllMediaFromDB();
+      renderHistoricalStages();
+      renderGallery();
+      renderSavedMediaManager();
+      if (appState.stagingItems.length > 0) {
+        renderStagingArea();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * KHỞI TẠO SỰ KIỆN & INTERSECTION OBSERVER KHI TẢI TRANG
+     * ============================================================================
+     */
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Khởi tạo IndexedDB và nạp dữ liệu đã lưu
+      try {
+        await initDatabase();
+        await refreshAllExhibitionViews();
+      } catch (err) {
+        console.error('Lỗi khởi tạo cơ sở dữ liệu:', err);
+        showToast('Trình duyệt của bạn đang hạn chế IndexedDB. Vui lòng mở bằng trình duyệt tiêu chuẩn.', 'error');
+      }
+
+      // 2. Cài đặt sự kiện ảnh bìa trang chủ
+      setupHeroCoverEvents();
+
+      // 3. Menu Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 4. Sự kiện nút TẢI HÌNH ẢNH LÊN & TẢI VIDEO LÊN
+      const inputImages = document.getElementById('input-upload-images');
+      const inputVideos = document.getElementById('input-upload-videos');
+
+      document.getElementById('btn-trigger-image-upload').addEventListener('click', () => inputImages.click());
+      document.getElementById('btn-trigger-video-upload').addEventListener('click', () => inputVideos.click());
+
+      inputImages.addEventListener('change', (e) => {
+        handleIncomingFiles(e.target.files, 'image');
+        inputImages.value = '';
+      });
+
+      inputVideos.addEventListener('change', (e) => {
+        handleIncomingFiles(e.target.files, 'video');
+        inputVideos.value = '';
+      });
+
+      // 5. Kéo thả tệp vào khu vực tải lên
+      const dropZone = document.getElementById('upload-drop-zone');
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('drop-zone-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('drop-zone-active');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleIncomingFiles(e.dataTransfer.files, 'any');
+        }
+      });
+
+      // 6. Sự kiện nhập liệu & thao tác trong khu vực Xem trước (Staging)
+      const stagingListEl = document.getElementById('staging-items-list');
+      stagingListEl.addEventListener('input', (e) => {
+        const field = e.target.getAttribute('data-staging-field');
+        const tempId = e.target.getAttribute('data-temp-id');
+        if (!field || !tempId) return;
+        const target = appState.stagingItems.find(i => i.tempId === tempId);
+        if (target) target[field] = e.target.value;
+      });
+      stagingListEl.addEventListener('change', (e) => {
+        const field = e.target.getAttribute('data-staging-field');
+        const tempId = e.target.getAttribute('data-temp-id');
+        if (!field || !tempId) return;
+        const target = appState.stagingItems.find(i => i.tempId === tempId);
+        if (target) target[field] = e.target.value;
+      });
+      stagingListEl.addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('[data-remove-staging]');
+        if (removeBtn) {
+          const tempId = removeBtn.getAttribute('data-remove-staging');
+          appState.stagingItems = appState.stagingItems.filter(i => i.tempId !== tempId);
+          renderStagingArea();
+        }
+      });
+
+      document.getElementById('btn-clear-staging').addEventListener('click', () => {
+        appState.stagingItems = [];
+        renderStagingArea();
+        showToast('Đã xóa danh sách chờ xem trước.');
+      });
+
+      document.getElementById('btn-save-all-staging').addEventListener('click', commitStagingToDatabase);
+
+      // 7. Bộ lọc Bộ sưu tập (Giai đoạn & Định dạng)
+      document.querySelectorAll('.stage-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.stage-filter-btn').forEach(b => {
+            b.classList.remove('bg-crimson', 'text-cream-ivory');
+            b.classList.add('bg-cream', 'text-crimson-dark');
+          });
+          btn.classList.remove('bg-cream', 'text-crimson-dark');
+          btn.classList.add('bg-crimson', 'text-cream-ivory');
+
+          appState.galleryStageFilter = btn.getAttribute('data-stage-filter');
+          renderGallery();
+        });
+      });
+
+      document.querySelectorAll('.type-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.type-filter-btn').forEach(b => {
+            b.classList.remove('bg-crimson', 'text-cream-ivory', 'font-semibold');
+            b.classList.add('text-crimson-dark', 'font-medium');
+          });
+          btn.classList.remove('text-crimson-dark', 'font-medium');
+          btn.classList.add('bg-crimson', 'text-cream-ivory', 'font-semibold');
+
+          appState.galleryTypeFilter = btn.getAttribute('data-type-filter');
+          renderGallery();
+        });
+      });
+
+      // 8. Sự kiện ủy quyền toàn trang cho: Mở Lightbox, Phát/Tạm dừng video inline, Thay thế & Xóa tư liệu
+      const replaceInput = document.getElementById('input-replace-file');
+
+      document.body.addEventListener('click', async (e) => {
+        // Mở Lightbox xem kích thước lớn
+        const openTrigger = e.target.closest('[data-open-lightbox-id]');
+        if (openTrigger) {
+          const mediaId = openTrigger.getAttribute('data-open-lightbox-id');
+          openLightboxById(mediaId);
+          return;
+        }
+
+        // Phát / Tạm dừng video trực tiếp trên thẻ
+        const toggleVidBtn = e.target.closest('[data-toggle-inline-video]');
+        if (toggleVidBtn) {
+          const vidId = toggleVidBtn.getAttribute('data-toggle-inline-video');
+          const videoEl = document.getElementById(vidId);
+          if (videoEl) {
+            if (videoEl.paused) {
+              videoEl.play();
+            } else {
+              videoEl.pause();
+            }
+          }
+          return;
+        }
+
+        // Thay thế tệp tư liệu đã lưu
+        const replaceBtn = e.target.closest('[data-replace-id]');
+        if (replaceBtn) {
+          appState.replacingItemId = replaceBtn.getAttribute('data-replace-id');
+          replaceInput.click();
+          return;
+        }
+
+        // Xóa tư liệu đã lưu
+        const deleteBtn = e.target.closest('[data-delete-id]');
+        if (deleteBtn) {
+          const delId = deleteBtn.getAttribute('data-delete-id');
+          const targetItem = appState.savedMedia.find(m => m.id === delId);
+          if (!targetItem) return;
+
+          const confirmed = await askDeleteConfirmation(targetItem);
+          if (confirmed) {
+            await deleteMediaItemFromDB(delId);
+            await refreshAllExhibitionViews();
+            showToast(`Đã xóa tư liệu "${targetItem.title}" khỏi triển lãm.`);
+          }
+        }
+      });
+
+      // Xử lý khi người dùng chọn tệp mới để Thay thế tư liệu hiện tại
+      replaceInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const targetId = appState.replacingItemId;
+        replaceInput.value = '';
+        appState.replacingItemId = null;
+
+        if (!file || !targetId) return;
+
+        const ext = getFileExtension(file.name);
+        const isImage = ALLOWED_IMAGE_EXTS.includes(ext);
+        const isVideo = ALLOWED_VIDEO_EXTS.includes(ext);
+
+        if (!isImage && !isVideo) {
+          showToast('Tệp thay thế phải có định dạng JPG, JPEG, PNG, WEBP hoặc MP4, WEBM.', 'error');
+          return;
+        }
+
+        const existing = appState.savedMedia.find(m => m.id === targetId);
+        if (!existing) return;
+
+        try {
+          updateProgressBar(40, 'Đang cập nhật tệp tư liệu mới...');
+          const updatedRecord = {
+            ...existing,
+            mediaType: isVideo ? 'video' : 'image',
+            mimeType: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+            fileSize: file.size,
+            blob: file,
+            updatedAt: Date.now()
+          };
+          await saveMediaItemToDB(updatedRecord);
+          updateProgressBar(100, 'Hoàn tất thay thế tư liệu!');
+          await refreshAllExhibitionViews();
+          showToast(`Đã thay thế tệp thành công cho tư liệu "${existing.title}".`);
+        } catch (err) {
+          showToast('Lỗi khi thay thế tệp: ' + err.message, 'error');
+        }
+      });
+
+      // 9. Điều khiển Lightbox
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('media-lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'media-lightbox') closeLightbox();
+      });
+      document.getElementById('lightbox-prev').addEventListener('click', () => {
+        if (appState.lightboxList.length === 0) return;
+        appState.lightboxIndex = (appState.lightboxIndex - 1 + appState.lightboxList.length) % appState.lightboxList.length;
+        renderLightboxContent();
+      });
+      document.getElementById('lightbox-next').addEventListener('click', () => {
+        if (appState.lightboxList.length === 0) return;
+        appState.lightboxIndex = (appState.lightboxIndex + 1) % appState.lightboxList.length;
+        renderLightboxContent();
+      });
+      document.getElementById('lightbox-toggle-play').addEventListener('click', () => {
+        const vidEl = document.getElementById('lightbox-video');
+        if (vidEl.paused) {
+          vidEl.play();
+        } else {
+          vidEl.pause();
+        }
+      });
+
+      // Phím tắt Esc / Mũi tên trái phải trong Lightbox
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('media-lightbox');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+      });
+
+      // 10. Hiệu ứng chuyển động mượt mà khi cuộn trang (IntersectionObserver)
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
