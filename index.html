@@ -1776,6 +1776,51 @@
 
         appState.stagingItems = [];
         renderStagingArea();
+        // Tự động nạp 14 tư liệu từ kho GitHub nếu IndexedDB đang trống
+      const REPO_DEFAULT_MEDIA = [
+        { id: "repo-cover", slot: "cover", stage: "bia", stageLabel: "Ảnh bìa triển lãm", title: "Di sản Áo dài trong Kỷ nguyên số", description: "Ảnh bìa chính thức của không gian triển lãm.", mediaType: "image", mimeType: "image/png", src: "bia.png" },
+        { id: "repo-giaolinh-img", slot: "gallery", stage: "giaolinh", stageLabel: "Áo giao lĩnh", title: "Áo giao lĩnh truyền thống", description: "Hình ảnh tư liệu về áo giao lĩnh.", mediaType: "image", mimeType: "image/jpeg", src: "giaolinh.jpg" },
+        { id: "repo-giaolinh-vid", slot: "gallery", stage: "giaolinh", stageLabel: "Áo giao lĩnh", title: "Video giới thiệu áo giao lĩnh", description: "Video tư liệu minh họa áo giao lĩnh.", mediaType: "video", mimeType: "video/mp4", src: "giaolinh.mp4" },
+        { id: "repo-aotuthan-img", slot: "gallery", stage: "tuthan", stageLabel: "Áo tứ thân", title: "Áo tứ thân", description: "Hình ảnh tư liệu về áo tứ thân.", mediaType: "image", mimeType: "image/jpeg", src: "aotuthan.jpg" },
+        { id: "repo-aotuthan-vid", slot: "gallery", stage: "tuthan", stageLabel: "Áo tứ thân", title: "Video giới thiệu áo tứ thân", description: "Video tư liệu minh họa áo tứ thân.", mediaType: "video", mimeType: "video/mp4", src: "Aotuthan.mp4" },
+        { id: "repo-aonguthan-img", slot: "gallery", stage: "nguthan", stageLabel: "Áo ngũ thân", title: "Áo ngũ thân", description: "Hình ảnh tư liệu về áo ngũ thân.", mediaType: "image", mimeType: "image/jpeg", src: "aonguthan.jpg" },
+        { id: "repo-aonguthan-vid", slot: "gallery", stage: "nguthan", stageLabel: "Áo ngũ thân", title: "Video giới thiệu áo ngũ thân", description: "Video tư liệu minh họa áo ngũ thân.", mediaType: "video", mimeType: "video/mp4", src: "aonguthan.mp4" },
+        { id: "repo-lemer-img", slot: "gallery", stage: "lepho", stageLabel: "Áo dài Lemur & Lê Phổ", title: "Áo dài Lemur", description: "Hình ảnh tư liệu về áo dài Lemur.", mediaType: "image", mimeType: "image/jpeg", src: "lemer.jpg" },
+        { id: "repo-lepho-img", slot: "gallery", stage: "lepho", stageLabel: "Áo dài Lemur & Lê Phổ", title: "Áo dài Lê Phổ", description: "Hình ảnh tư liệu về áo dài Lê Phổ.", mediaType: "image", mimeType: "image/jpeg", src: "Lepho.jpg" },
+        { id: "repo-lemerpho-vid", slot: "gallery", stage: "lepho", stageLabel: "Áo dài Lemur & Lê Phổ", title: "Video giới thiệu áo dài Lemur & Lê Phổ", description: "Video tư liệu minh họa áo dài Lemur và Lê Phổ.", mediaType: "video", mimeType: "video/mp4", src: "lemerpho.mp4" },
+        { id: "repo-raglan-img", slot: "gallery", stage: "raglan", stageLabel: "Áo dài Raglan", title: "Áo dài Raglan", description: "Hình ảnh tư liệu về áo dài Raglan.", mediaType: "image", mimeType: "image/jpeg", src: "raglan.jpg" },
+        { id: "repo-raglan-vid", slot: "gallery", stage: "raglan", stageLabel: "Áo dài Raglan", title: "Video giới thiệu áo dài Raglan", description: "Video tư liệu minh họa áo dài Raglan.", mediaType: "video", mimeType: "video/mp4", src: "raglan.mp4" },
+        { id: "repo-hiendai-img", slot: "gallery", stage: "hiendai", stageLabel: "Áo dài hiện đại", title: "Áo dài hiện đại", description: "Hình ảnh tư liệu về áo dài hiện đại.", mediaType: "image", mimeType: "image/jpeg", src: "aodaihiendai.jpg" },
+        { id: "repo-hiendai-vid", slot: "gallery", stage: "hiendai", stageLabel: "Áo dài hiện đại", title: "Video giới thiệu áo dài hiện đại", description: "Video tư liệu minh họa áo dài hiện đại.", mediaType: "video", mimeType: "video/mp4", src: "aodaihiendai.mp4" }
+      ];
+
+      if (typeof appState !== "undefined" && Array.isArray(appState.savedMedia) && appState.savedMedia.length === 0 && typeof saveMediaItemToDB === "function") {
+        for (let i = 0; i < REPO_DEFAULT_MEDIA.length; i++) {
+          const item = REPO_DEFAULT_MEDIA[i];
+          try {
+            const resp = await fetch(item.src, { cache: "no-store" });
+            if (!resp.ok) continue;
+            const blob = await resp.blob();
+            const record = {
+              id: item.id,
+              slot: item.slot,
+              stage: item.stage,
+              stageLabel: item.stageLabel,
+              title: item.title,
+              description: item.description,
+              mediaType: item.mediaType,
+              mimeType: blob.type || item.mimeType,
+              fileSize: blob.size,
+              fileName: item.src,
+              blob: blob,
+              createdAt: Date.now() + i,
+              updatedAt: Date.now() + i
+            };
+            await saveMediaItemToDB(record);
+            appState.savedMedia.push(record);
+          } catch (e) {}
+        }
+      }
         await refreshAllExhibitionViews();
         showToast(`Đã lưu thành công ${total} tư liệu vào triển lãm số!`);
       } catch (err) {
@@ -2157,272 +2202,5 @@
       document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
     });
   </script>
-  <script id="repo-default-media-loader">
-(function () {
-  const REPO_MEDIA = [
-    {
-      id: "repo-cover",
-      slot: "cover",
-      stage: "bia",
-      stageLabel: "Ảnh bìa triển lãm",
-      title: "Di sản Áo dài trong Kỷ nguyên số",
-      description: "Ảnh bìa chính thức của không gian triển lãm.",
-      mediaType: "image",
-      mimeType: "image/png",
-      src: "bia.png"
-    },
-    {
-      id: "repo-giaolinh-img",
-      slot: "gallery",
-      stage: "giaolinh",
-      stageLabel: "Áo giao lĩnh",
-      title: "Áo giao lĩnh truyền thống",
-      description: "Hình ảnh tư liệu về áo giao lĩnh.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "giaolinh.jpg"
-    },
-    {
-      id: "repo-giaolinh-vid",
-      slot: "gallery",
-      stage: "giaolinh",
-      stageLabel: "Áo giao lĩnh",
-      title: "Video giới thiệu áo giao lĩnh",
-      description: "Video tư liệu minh họa áo giao lĩnh.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "giaolinh.mp4"
-    },
-    {
-      id: "repo-aotuthan-img",
-      slot: "gallery",
-      stage: "tuthan",
-      stageLabel: "Áo tứ thân",
-      title: "Áo tứ thân",
-      description: "Hình ảnh tư liệu về áo tứ thân.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "aotuthan.jpg"
-    },
-    {
-      id: "repo-aotuthan-vid",
-      slot: "gallery",
-      stage: "tuthan",
-      stageLabel: "Áo tứ thân",
-      title: "Video giới thiệu áo tứ thân",
-      description: "Video tư liệu minh họa áo tứ thân.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "Aotuthan.mp4"
-    },
-    {
-      id: "repo-aonguthan-img",
-      slot: "gallery",
-      stage: "nguthan",
-      stageLabel: "Áo ngũ thân",
-      title: "Áo ngũ thân",
-      description: "Hình ảnh tư liệu về áo ngũ thân.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "aonguthan.jpg"
-    },
-    {
-      id: "repo-aonguthan-vid",
-      slot: "gallery",
-      stage: "nguthan",
-      stageLabel: "Áo ngũ thân",
-      title: "Video giới thiệu áo ngũ thân",
-      description: "Video tư liệu minh họa áo ngũ thân.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "aonguthan.mp4"
-    },
-    {
-      id: "repo-lemer-img",
-      slot: "gallery",
-      stage: "lepho",
-      stageLabel: "Áo dài Lemur & Lê Phổ",
-      title: "Áo dài Lemur",
-      description: "Hình ảnh tư liệu về áo dài Lemur.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "lemer.jpg"
-    },
-    {
-      id: "repo-lepho-img",
-      slot: "gallery",
-      stage: "lepho",
-      stageLabel: "Áo dài Lemur & Lê Phổ",
-      title: "Áo dài Lê Phổ",
-      description: "Hình ảnh tư liệu về áo dài Lê Phổ.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "Lepho.jpg"
-    },
-    {
-      id: "repo-lemerpho-vid",
-      slot: "gallery",
-      stage: "lepho",
-      stageLabel: "Áo dài Lemur & Lê Phổ",
-      title: "Video giới thiệu áo dài Lemur & Lê Phổ",
-      description: "Video tư liệu minh họa áo dài Lemur và Lê Phổ.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "lemerpho.mp4"
-    },
-    {
-      id: "repo-raglan-img",
-      slot: "gallery",
-      stage: "raglan",
-      stageLabel: "Áo dài Raglan",
-      title: "Áo dài Raglan",
-      description: "Hình ảnh tư liệu về áo dài Raglan.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "raglan.jpg"
-    },
-    {
-      id: "repo-raglan-vid",
-      slot: "gallery",
-      stage: "raglan",
-      stageLabel: "Áo dài Raglan",
-      title: "Video giới thiệu áo dài Raglan",
-      description: "Video tư liệu minh họa áo dài Raglan.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "raglan.mp4"
-    },
-    {
-      id: "repo-hiendai-img",
-      slot: "gallery",
-      stage: "hiendai",
-      stageLabel: "Áo dài hiện đại",
-      title: "Áo dài hiện đại",
-      description: "Hình ảnh tư liệu về áo dài hiện đại.",
-      mediaType: "image",
-      mimeType: "image/jpeg",
-      src: "aodaihiendai.jpg"
-    },
-    {
-      id: "repo-hiendai-vid",
-      slot: "gallery",
-      stage: "hiendai",
-      stageLabel: "Áo dài hiện đại",
-      title: "Video giới thiệu áo dài hiện đại",
-      description: "Video tư liệu minh họa áo dài hiện đại.",
-      mediaType: "video",
-      mimeType: "video/mp4",
-      src: "aodaihiendai.mp4"
-    }
-  ];
-
-  window.DEFAULT_REPO_MEDIA = REPO_MEDIA;
-
-  async function seedRepoMediaIntoDB() {
-    if (typeof saveMediaItemToDB !== "function") return false;
-    const seededFlagKey = "trienlamaodai_repo_seeded_v1";
-    if (sessionStorage.getItem(seededFlagKey)) return true;
-
-    let added = 0;
-    for (let i = 0; i < REPO_MEDIA.length; i++) {
-      const item = REPO_MEDIA[i];
-      try {
-        const res = await fetch(item.src, { cache: "no-store" });
-        if (!res.ok) continue;
-        const blob = await res.blob();
-        await saveMediaItemToDB({
-          id: item.id,
-          slot: item.slot,
-          stage: item.stage,
-          stageLabel: item.stageLabel,
-          title: item.title,
-          description: item.description,
-          mediaType: item.mediaType,
-          mimeType: blob.type || item.mimeType,
-          fileSize: blob.size,
-          fileName: item.src,
-          url: item.src,
-          src: item.src,
-          blob: blob,
-          createdAt: Date.now() + i,
-          updatedAt: Date.now() + i
-        });
-        added++;
-      } catch (e) {}
-    }
-
-    if (added > 0) {
-      sessionStorage.setItem(seededFlagKey, "1");
-      if (typeof refreshAllExhibitionViews === "function") {
-        await refreshAllExhibitionViews();
-      }
-      return true;
-    }
-    return false;
-  }
-
-  function applyDirectDomFallbackIfNeeded() {
-    const cover = REPO_MEDIA.find((x) => x.slot === "cover");
-    if (cover) {
-      document.querySelectorAll("img").forEach((img) => {
-        const hint = ((img.id || "") + " " + (img.className || "") + " " + (img.alt || "")).toLowerCase();
-        if ((hint.includes("cover") || hint.includes("bia") || hint.includes("hero")) && !img.getAttribute("src")) {
-          img.src = cover.src;
-        }
-      });
-    }
-
-    const hasRenderedMedia = Array.from(document.querySelectorAll("img, video")).some((el) => {
-      if (el.closest("#repo-auto-gallery")) return false;
-      const src = el.getAttribute("src") || el.currentSrc || "";
-      return Boolean(src && !src.startsWith("data:,"));
-    });
-
-    if (hasRenderedMedia || document.getElementById("repo-auto-gallery")) return;
-
-    const target =
-      document.querySelector("#media-gallery, #gallery, .media-gallery, .gallery-grid, .tu-lieu-grid, main") ||
-      document.body;
-    if (!target) return;
-
-    const section = document.createElement("section");
-    section.id = "repo-auto-gallery";
-    section.style.cssText =
-      "max-width:1100px;margin:24px auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;";
-
-    REPO_MEDIA.filter((x) => x.slot === "gallery").forEach((item) => {
-      const card = document.createElement("div");
-      card.style.cssText =
-        "border:1px solid rgba(128,128,128,0.25);border-radius:12px;overflow:hidden;padding:10px;";
-
-      const el =
-        item.mediaType === "video"
-          ? Object.assign(document.createElement("video"), { src: item.src, controls: true, preload: "metadata" })
-          : Object.assign(document.createElement("img"), { src: item.src, alt: item.title, loading: "lazy" });
-
-      el.style.cssText = "width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;";
-
-      const title = document.createElement("div");
-      title.textContent = item.title;
-      title.style.cssText = "font-weight:600;margin-top:8px;";
-
-      card.appendChild(el);
-      card.appendChild(title);
-      section.appendChild(card);
-    });
-
-    target.appendChild(section);
-  }
-
-  window.addEventListener("load", async () => {
-    await new Promise((r) => setTimeout(r, 400));
-    const seeded = await seedRepoMediaIntoDB();
-    await new Promise((r) => setTimeout(r, 300));
-    if (!seeded) {
-      applyDirectDomFallbackIfNeeded();
-    }
-  });
-})();
-</script>
 </body>
 </html>
