@@ -1,7 +1,211 @@
 {
+  "locked": true,
+  "title": "DI SẢN ÁO DÀI TRONG KỶ NGUYÊN SỐ",
+  "subtitle": "Hành trình lưu giữ và tôn vinh vẻ đẹp trang phục truyền thống Việt Nam.",
   "cover": {
-    "src": "",
-    "alt": "Ảnh bìa triển lãm Di sản Áo dài Việt Nam"
+    "id": "repo-cover",
+    "slot": "cover",
+    "stage": "bia",
+    "stageLabel": "Ảnh bìa triển lãm",
+    "title": "Di sản Áo dài trong Kỷ nguyên số",
+    "period": "Hành trình lịch sử & Đương đại",
+    "description": "Ảnh bìa chính thức của không gian triển lãm số Áo dài Việt Nam.",
+    "mediaType": "image",
+    "src": "bia.png"
   },
-  "media": []
+  "stages": [
+    {
+      "id": "giaolinh",
+      "number": "01",
+      "name": "Áo giao lĩnh",
+      "period": "Thời phong kiến – Thế kỷ XVII",
+      "summary": "Trang phục truyền thống với đặc điểm hai vạt áo bắt chéo trước ngực (giao lĩnh), dáng suông rộng đoan trang, gắn liền với nếp sống văn hóa Việt cổ.",
+      "subStages": []
+    },
+    {
+      "id": "tuthan",
+      "number": "02",
+      "name": "Áo tứ thân",
+      "period": "Thế kỷ XVII – Đầu thế kỷ XX",
+      "summary": "Trang phục truyền thống đặc trưng của phụ nữ Bắc Bộ gồm bốn thân áo, thường kết hợp cùng yếm đào/yếm lụa, váy đen, thắt lưng và khăn mỏ quạ.",
+      "subStages": []
+    },
+    {
+      "id": "nguthan",
+      "number": "03",
+      "name": "Áo ngũ thân",
+      "period": "Thế kỷ XVIII – Thế kỷ XIX (Phát triển mạnh thời Nguyễn)",
+      "summary": "Kiểu áo năm thân vải (hai thân trước, hai thân sau và một vạt con bên trong), cổ đứng, cài khuy bên phải, mang đậm nét chuẩn mực cung đình và dân gian.",
+      "subStages": []
+    },
+    {
+      "id": "lepho",
+      "number": "04",
+      "name": "Áo dài Lemur và áo dài Lê Phổ",
+      "period": "Thập niên 1930 – 1940",
+      "summary": "Bước chuyển mình hiện đại của tà áo dài Việt Nam với hai hướng sáng tạo tiêu biểu, dung hòa giữa ảnh hưởng tạo hình hiện đại và tinh thần kín đáo truyền thống.",
+      "subStages": [
+        {
+          "key": "lemur",
+          "name": "Áo dài Lemur",
+          "description": "Giới thiệu những cải tiến chịu ảnh hưởng thời trang phương Tây, kiểu dáng mới mẻ, cổ bẻ và tay áo phồng."
+        },
+        {
+          "key": "lepho",
+          "name": "Áo dài Lê Phổ",
+          "description": "Giới thiệu sự điều chỉnh kiểu dáng theo hướng kín đáo, thanh lịch, mềm mại và gần gũi với truyền thống Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "raglan",
+      "number": "05",
+      "name": "Áo dài Raglan (Miniraglan)",
+      "period": "Thập niên 1960 – 1970",
+      "summary": "Thiết kế tay nối chéo từ cổ xuống nách giúp người mặc cử động thoải mái, trở thành trang phục quen thuộc, năng động của nữ sinh và phụ nữ Việt Nam.",
+      "subStages": []
+    },
+    {
+      "id": "hiendai",
+      "number": "06",
+      "name": "Áo dài hiện đại",
+      "period": "Đương đại – Kỷ nguyên số",
+      "summary": "Áo dài ngày nay với sự đa dạng về chất liệu, màu sắc, hoa văn và kiểu dáng cách tân, kết hợp giữa giá trị truyền thống và sáng tạo hiện đại.",
+      "subStages": []
+    }
+  ],
+  "media": [
+    {
+      "id": "repo-giaolinh-img",
+      "stage": "giaolinh",
+      "stageLabel": "Áo giao lĩnh",
+      "title": "Áo giao lĩnh truyền thống",
+      "period": "Thế kỷ XVII",
+      "description": "Hình ảnh tư liệu về áo giao lĩnh hai vạt bắt chéo trước ngực.",
+      "mediaType": "image",
+      "src": "giaolinh.jpg"
+    },
+    {
+      "id": "repo-giaolinh-vid",
+      "stage": "giaolinh",
+      "stageLabel": "Áo giao lĩnh",
+      "title": "Video giới thiệu áo giao lĩnh",
+      "period": "Thế kỷ XVII",
+      "description": "Video tư liệu minh họa kiểu dáng và nét đẹp áo giao lĩnh.",
+      "mediaType": "video",
+      "src": "giaolinh.mp4"
+    },
+    {
+      "id": "repo-aotuthan-img",
+      "stage": "tuthan",
+      "stageLabel": "Áo tứ thân",
+      "title": "Áo tứ thân",
+      "period": "Thế kỷ XVII – XX",
+      "description": "Hình ảnh tư liệu về áo tứ thân truyền thống Bắc Bộ.",
+      "mediaType": "image",
+      "src": "aotuthan.jpg"
+    },
+    {
+      "id": "repo-aotuthan-vid",
+      "stage": "tuthan",
+      "stageLabel": "Áo tứ thân",
+      "title": "Video giới thiệu áo tứ thân",
+      "period": "Thế kỷ XVII – XX",
+      "description": "Video tư liệu minh họa trang phục áo tứ thân.",
+      "mediaType": "video",
+      "src": "Aotuthan.mp4"
+    },
+    {
+      "id": "repo-aonguthan-img",
+      "stage": "nguthan",
+      "stageLabel": "Áo ngũ thân",
+      "title": "Áo ngũ thân",
+      "period": "Thời Nguyễn",
+      "description": "Hình ảnh tư liệu về áo ngũ thân cổ đứng cài khuy bên phải.",
+      "mediaType": "image",
+      "src": "aonguthan.jpg"
+    },
+    {
+      "id": "repo-aonguthan-vid",
+      "stage": "nguthan",
+      "stageLabel": "Áo ngũ thân",
+      "title": "Video giới thiệu áo ngũ thân",
+      "period": "Thời Nguyễn",
+      "description": "Video tư liệu minh họa áo ngũ thân.",
+      "mediaType": "video",
+      "src": "aonguthan.mp4"
+    },
+    {
+      "id": "repo-lemer-img",
+      "stage": "lepho",
+      "subStage": "lemur",
+      "stageLabel": "Áo dài Lemur & Lê Phổ",
+      "title": "Áo dài Lemur",
+      "period": "Thập niên 1930 – 1940",
+      "description": "Hình ảnh tư liệu về áo dài Lemur với nét cải tiến hiện đại.",
+      "mediaType": "image",
+      "src": "lemer.jpg"
+    },
+    {
+      "id": "repo-lepho-img",
+      "stage": "lepho",
+      "subStage": "lepho",
+      "stageLabel": "Áo dài Lemur & Lê Phổ",
+      "title": "Áo dài Lê Phổ",
+      "period": "Thập niên 1930 – 1940",
+      "description": "Hình ảnh tư liệu về áo dài Lê Phổ thanh lịch, mềm mại.",
+      "mediaType": "image",
+      "src": "Lepho.jpg"
+    },
+    {
+      "id": "repo-lemerpho-vid",
+      "stage": "lepho",
+      "stageLabel": "Áo dài Lemur & Lê Phổ",
+      "title": "Video giới thiệu áo dài Lemur & Lê Phổ",
+      "period": "Thập niên 1930 – 1940",
+      "description": "Video tư liệu minh họa hành trình áo dài Lemur và Lê Phổ.",
+      "mediaType": "video",
+      "src": "lemerpho.mp4"
+    },
+    {
+      "id": "repo-raglan-img",
+      "stage": "raglan",
+      "stageLabel": "Áo dài Raglan",
+      "title": "Áo dài Raglan",
+      "period": "Thập niên 1960 – 1970",
+      "description": "Hình ảnh tư liệu về áo dài Raglan tay nối chéo thoải mái.",
+      "mediaType": "image",
+      "src": "raglan.jpg"
+    },
+    {
+      "id": "repo-raglan-vid",
+      "stage": "raglan",
+      "stageLabel": "Áo dài Raglan",
+      "title": "Video giới thiệu áo dài Raglan",
+      "period": "Thập niên 1960 – 1970",
+      "description": "Video tư liệu minh họa áo dài Raglan.",
+      "mediaType": "video",
+      "src": "raglan.mp4"
+    },
+    {
+      "id": "repo-hiendai-img",
+      "stage": "hiendai",
+      "stageLabel": "Áo dài hiện đại",
+      "title": "Áo dài hiện đại",
+      "period": "Đương đại",
+      "description": "Hình ảnh tư liệu về áo dài hiện đại sáng tạo và tinh tế.",
+      "mediaType": "image",
+      "src": "aodaihiendai.jpg"
+    },
+    {
+      "id": "repo-hiendai-vid",
+      "stage": "hiendai",
+      "stageLabel": "Áo dài hiện đại",
+      "title": "Video giới thiệu áo dài hiện đại",
+      "period": "Đương đại",
+      "description": "Video tư liệu minh họa áo dài hiện đại.",
+      "mediaType": "video",
+      "src": "aodaihiendai.mp4"
+    }
+  ]
 }
