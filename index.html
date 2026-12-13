@@ -2157,5 +2157,228 @@
       document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
     });
   </script>
+  <script id="repo-default-media-loader">
+(function () {
+  // Danh sách đầy đủ 14 tệp theo đúng tên và chữ hoa/thường trong thư mục
+  const REPO_MEDIA = [
+    {
+      id: "repo-cover",
+      slot: "cover",
+      stage: "bia",
+      stageLabel: "Ảnh bìa triển lãm",
+      title: "Di sản Áo dài trong Kỷ nguyên số",
+      description: "Ảnh bìa chính thức của không gian triển lãm.",
+      type: "image",
+      src: "bia.png"
+    },
+    {
+      id: "repo-giaolinh-img",
+      slot: "gallery",
+      stage: "giaolinh",
+      stageLabel: "Áo giao lĩnh",
+      title: "Áo giao lĩnh truyền thống",
+      description: "Hình ảnh tư liệu về áo giao lĩnh.",
+      type: "image",
+      src: "giaolinh.jpg"
+    },
+    {
+      id: "repo-giaolinh-vid",
+      slot: "gallery",
+      stage: "giaolinh",
+      stageLabel: "Áo giao lĩnh",
+      title: "Video giới thiệu áo giao lĩnh",
+      description: "Video tư liệu minh họa áo giao lĩnh.",
+      type: "video",
+      src: "giaolinh.mp4"
+    },
+    {
+      id: "repo-aotuthan-img",
+      slot: "gallery",
+      stage: "tuthan",
+      stageLabel: "Áo tứ thân",
+      title: "Áo tứ thân",
+      description: "Hình ảnh tư liệu về áo tứ thân.",
+      type: "image",
+      src: "aotuthan.jpg"
+    },
+    {
+      id: "repo-aotuthan-vid",
+      slot: "gallery",
+      stage: "tuthan",
+      stageLabel: "Áo tứ thân",
+      title: "Video giới thiệu áo tứ thân",
+      description: "Video tư liệu minh họa áo tứ thân.",
+      type: "video",
+      src: "Aotuthan.mp4"
+    },
+    {
+      id: "repo-aonguthan-img",
+      slot: "gallery",
+      stage: "nguthan",
+      stageLabel: "Áo ngũ thân",
+      title: "Áo ngũ thân",
+      description: "Hình ảnh tư liệu về áo ngũ thân.",
+      type: "image",
+      src: "aonguthan.jpg"
+    },
+    {
+      id: "repo-aonguthan-vid",
+      slot: "gallery",
+      stage: "nguthan",
+      stageLabel: "Áo ngũ thân",
+      title: "Video giới thiệu áo ngũ thân",
+      description: "Video tư liệu minh họa áo ngũ thân.",
+      type: "video",
+      src: "aonguthan.mp4"
+    },
+    {
+      id: "repo-lemer-img",
+      slot: "gallery",
+      stage: "lepho",
+      stageLabel: "Áo dài Lemur & Lê Phổ",
+      title: "Áo dài Lemur",
+      description: "Hình ảnh tư liệu về áo dài Lemur.",
+      type: "image",
+      src: "lemer.jpg"
+    },
+    {
+      id: "repo-lepho-img",
+      slot: "gallery",
+      stage: "lepho",
+      stageLabel: "Áo dài Lemur & Lê Phổ",
+      title: "Áo dài Lê Phổ",
+      description: "Hình ảnh tư liệu về áo dài Lê Phổ.",
+      type: "image",
+      src: "Lepho.jpg"
+    },
+    {
+      id: "repo-lemerpho-vid",
+      slot: "gallery",
+      stage: "lepho",
+      stageLabel: "Áo dài Lemur & Lê Phổ",
+      title: "Video giới thiệu áo dài Lemur & Lê Phổ",
+      description: "Video tư liệu minh họa áo dài Lemur và Lê Phổ.",
+      type: "video",
+      src: "lemerpho.mp4"
+    },
+    {
+      id: "repo-raglan-img",
+      slot: "gallery",
+      stage: "raglan",
+      stageLabel: "Áo dài Raglan",
+      title: "Áo dài Raglan",
+      description: "Hình ảnh tư liệu về áo dài Raglan.",
+      type: "image",
+      src: "raglan.jpg"
+    },
+    {
+      id: "repo-raglan-vid",
+      slot: "gallery",
+      stage: "raglan",
+      stageLabel: "Áo dài Raglan",
+      title: "Video giới thiệu áo dài Raglan",
+      description: "Video tư liệu minh họa áo dài Raglan.",
+      type: "video",
+      src: "raglan.mp4"
+    },
+    {
+      id: "repo-hiendai-img",
+      slot: "gallery",
+      stage: "hiendai",
+      stageLabel: "Áo dài hiện đại",
+      title: "Áo dài hiện đại",
+      description: "Hình ảnh tư liệu về áo dài hiện đại.",
+      type: "image",
+      src: "aodaihiendai.jpg"
+    },
+    {
+      id: "repo-hiendai-vid",
+      slot: "gallery",
+      stage: "hiendai",
+      stageLabel: "Áo dài hiện đại",
+      title: "Video giới thiệu áo dài hiện đại",
+      description: "Video tư liệu minh họa áo dài hiện đại.",
+      type: "video",
+      src: "aodaihiendai.mp4"
+    }
+  ];
+
+  window.DEFAULT_REPO_MEDIA = REPO_MEDIA;
+
+  function renderDefaultMediaFallback() {
+    const coverItem = REPO_MEDIA.find((x) => x.slot === "cover");
+    const galleryItems = REPO_MEDIA.filter((x) => x.slot === "gallery");
+
+    if (coverItem) {
+      document.querySelectorAll("img").forEach((img) => {
+        const hint = ((img.id || "") + " " + (img.className || "") + " " + (img.alt || "")).toLowerCase();
+        if ((hint.includes("cover") || hint.includes("bia") || hint.includes("hero")) && !img.getAttribute("src")) {
+          img.src = coverItem.src;
+        }
+      });
+    }
+
+    const existingMediaCount = document.querySelectorAll(
+      "#repo-auto-gallery img, #repo-auto-gallery video, .gallery img, .gallery video, [id*='gallery'] img, [id*='gallery'] video, [class*='gallery'] img, [class*='gallery'] video"
+    ).length;
+
+    if (existingMediaCount > 0) return;
+
+    const targetContainer =
+      document.querySelector("#media-gallery, #gallery, .media-gallery, .gallery-grid, .tu-lieu-grid, main") ||
+      document.body;
+
+    if (!targetContainer || document.getElementById("repo-auto-gallery")) return;
+
+    const section = document.createElement("section");
+    section.id = "repo-auto-gallery";
+    section.style.cssText =
+      "max-width:1100px;margin:24px auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;";
+
+    galleryItems.forEach((item) => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "border:1px solid rgba(128,128,128,0.25);border-radius:12px;overflow:hidden;padding:10px;background:rgba(255,255,255,0.03);";
+
+      const mediaEl =
+        item.type === "video"
+          ? Object.assign(document.createElement("video"), {
+              src: item.src,
+              controls: true,
+              preload: "metadata"
+            })
+          : Object.assign(document.createElement("img"), {
+              src: item.src,
+              alt: item.title,
+              loading: "lazy"
+            });
+
+      mediaEl.style.cssText =
+        "width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;background:#111;";
+
+      const titleEl = document.createElement("div");
+      titleEl.textContent = item.title;
+      titleEl.style.cssText = "font-weight:600;margin-top:8px;";
+
+      const stageEl = document.createElement("div");
+      stageEl.textContent = item.stageLabel;
+      stageEl.style.cssText = "font-size:12px;opacity:0.75;margin-top:2px;";
+
+      card.appendChild(mediaEl);
+      card.appendChild(titleEl);
+      card.appendChild(stageEl);
+      section.appendChild(card);
+    });
+
+    targetContainer.appendChild(section);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(renderDefaultMediaFallback, 250));
+  } else {
+    setTimeout(renderDefaultMediaFallback, 250);
+  }
+})();
+</script>
 </body>
 </html>
