@@ -2159,7 +2159,6 @@
   </script>
   <script id="repo-default-media-loader">
 (function () {
-  // Danh sách đầy đủ 14 tệp theo đúng tên và chữ hoa/thường trong thư mục
   const REPO_MEDIA = [
     {
       id: "repo-cover",
@@ -2168,7 +2167,8 @@
       stageLabel: "Ảnh bìa triển lãm",
       title: "Di sản Áo dài trong Kỷ nguyên số",
       description: "Ảnh bìa chính thức của không gian triển lãm.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/png",
       src: "bia.png"
     },
     {
@@ -2178,7 +2178,8 @@
       stageLabel: "Áo giao lĩnh",
       title: "Áo giao lĩnh truyền thống",
       description: "Hình ảnh tư liệu về áo giao lĩnh.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "giaolinh.jpg"
     },
     {
@@ -2188,7 +2189,8 @@
       stageLabel: "Áo giao lĩnh",
       title: "Video giới thiệu áo giao lĩnh",
       description: "Video tư liệu minh họa áo giao lĩnh.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "giaolinh.mp4"
     },
     {
@@ -2198,7 +2200,8 @@
       stageLabel: "Áo tứ thân",
       title: "Áo tứ thân",
       description: "Hình ảnh tư liệu về áo tứ thân.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "aotuthan.jpg"
     },
     {
@@ -2208,7 +2211,8 @@
       stageLabel: "Áo tứ thân",
       title: "Video giới thiệu áo tứ thân",
       description: "Video tư liệu minh họa áo tứ thân.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "Aotuthan.mp4"
     },
     {
@@ -2218,7 +2222,8 @@
       stageLabel: "Áo ngũ thân",
       title: "Áo ngũ thân",
       description: "Hình ảnh tư liệu về áo ngũ thân.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "aonguthan.jpg"
     },
     {
@@ -2228,7 +2233,8 @@
       stageLabel: "Áo ngũ thân",
       title: "Video giới thiệu áo ngũ thân",
       description: "Video tư liệu minh họa áo ngũ thân.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "aonguthan.mp4"
     },
     {
@@ -2238,7 +2244,8 @@
       stageLabel: "Áo dài Lemur & Lê Phổ",
       title: "Áo dài Lemur",
       description: "Hình ảnh tư liệu về áo dài Lemur.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "lemer.jpg"
     },
     {
@@ -2248,7 +2255,8 @@
       stageLabel: "Áo dài Lemur & Lê Phổ",
       title: "Áo dài Lê Phổ",
       description: "Hình ảnh tư liệu về áo dài Lê Phổ.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "Lepho.jpg"
     },
     {
@@ -2258,7 +2266,8 @@
       stageLabel: "Áo dài Lemur & Lê Phổ",
       title: "Video giới thiệu áo dài Lemur & Lê Phổ",
       description: "Video tư liệu minh họa áo dài Lemur và Lê Phổ.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "lemerpho.mp4"
     },
     {
@@ -2268,7 +2277,8 @@
       stageLabel: "Áo dài Raglan",
       title: "Áo dài Raglan",
       description: "Hình ảnh tư liệu về áo dài Raglan.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "raglan.jpg"
     },
     {
@@ -2278,7 +2288,8 @@
       stageLabel: "Áo dài Raglan",
       title: "Video giới thiệu áo dài Raglan",
       description: "Video tư liệu minh họa áo dài Raglan.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "raglan.mp4"
     },
     {
@@ -2288,7 +2299,8 @@
       stageLabel: "Áo dài hiện đại",
       title: "Áo dài hiện đại",
       description: "Hình ảnh tư liệu về áo dài hiện đại.",
-      type: "image",
+      mediaType: "image",
+      mimeType: "image/jpeg",
       src: "aodaihiendai.jpg"
     },
     {
@@ -2298,86 +2310,118 @@
       stageLabel: "Áo dài hiện đại",
       title: "Video giới thiệu áo dài hiện đại",
       description: "Video tư liệu minh họa áo dài hiện đại.",
-      type: "video",
+      mediaType: "video",
+      mimeType: "video/mp4",
       src: "aodaihiendai.mp4"
     }
   ];
 
   window.DEFAULT_REPO_MEDIA = REPO_MEDIA;
 
-  function renderDefaultMediaFallback() {
-    const coverItem = REPO_MEDIA.find((x) => x.slot === "cover");
-    const galleryItems = REPO_MEDIA.filter((x) => x.slot === "gallery");
+  async function seedRepoMediaIntoDB() {
+    if (typeof saveMediaItemToDB !== "function") return false;
+    const seededFlagKey = "trienlamaodai_repo_seeded_v1";
+    if (sessionStorage.getItem(seededFlagKey)) return true;
 
-    if (coverItem) {
+    let added = 0;
+    for (let i = 0; i < REPO_MEDIA.length; i++) {
+      const item = REPO_MEDIA[i];
+      try {
+        const res = await fetch(item.src, { cache: "no-store" });
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        await saveMediaItemToDB({
+          id: item.id,
+          slot: item.slot,
+          stage: item.stage,
+          stageLabel: item.stageLabel,
+          title: item.title,
+          description: item.description,
+          mediaType: item.mediaType,
+          mimeType: blob.type || item.mimeType,
+          fileSize: blob.size,
+          fileName: item.src,
+          url: item.src,
+          src: item.src,
+          blob: blob,
+          createdAt: Date.now() + i,
+          updatedAt: Date.now() + i
+        });
+        added++;
+      } catch (e) {}
+    }
+
+    if (added > 0) {
+      sessionStorage.setItem(seededFlagKey, "1");
+      if (typeof refreshAllExhibitionViews === "function") {
+        await refreshAllExhibitionViews();
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function applyDirectDomFallbackIfNeeded() {
+    const cover = REPO_MEDIA.find((x) => x.slot === "cover");
+    if (cover) {
       document.querySelectorAll("img").forEach((img) => {
         const hint = ((img.id || "") + " " + (img.className || "") + " " + (img.alt || "")).toLowerCase();
         if ((hint.includes("cover") || hint.includes("bia") || hint.includes("hero")) && !img.getAttribute("src")) {
-          img.src = coverItem.src;
+          img.src = cover.src;
         }
       });
     }
 
-    const existingMediaCount = document.querySelectorAll(
-      "#repo-auto-gallery img, #repo-auto-gallery video, .gallery img, .gallery video, [id*='gallery'] img, [id*='gallery'] video, [class*='gallery'] img, [class*='gallery'] video"
-    ).length;
+    const hasRenderedMedia = Array.from(document.querySelectorAll("img, video")).some((el) => {
+      if (el.closest("#repo-auto-gallery")) return false;
+      const src = el.getAttribute("src") || el.currentSrc || "";
+      return Boolean(src && !src.startsWith("data:,"));
+    });
 
-    if (existingMediaCount > 0) return;
+    if (hasRenderedMedia || document.getElementById("repo-auto-gallery")) return;
 
-    const targetContainer =
+    const target =
       document.querySelector("#media-gallery, #gallery, .media-gallery, .gallery-grid, .tu-lieu-grid, main") ||
       document.body;
-
-    if (!targetContainer || document.getElementById("repo-auto-gallery")) return;
+    if (!target) return;
 
     const section = document.createElement("section");
     section.id = "repo-auto-gallery";
     section.style.cssText =
       "max-width:1100px;margin:24px auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;";
 
-    galleryItems.forEach((item) => {
+    REPO_MEDIA.filter((x) => x.slot === "gallery").forEach((item) => {
       const card = document.createElement("div");
       card.style.cssText =
-        "border:1px solid rgba(128,128,128,0.25);border-radius:12px;overflow:hidden;padding:10px;background:rgba(255,255,255,0.03);";
+        "border:1px solid rgba(128,128,128,0.25);border-radius:12px;overflow:hidden;padding:10px;";
 
-      const mediaEl =
-        item.type === "video"
-          ? Object.assign(document.createElement("video"), {
-              src: item.src,
-              controls: true,
-              preload: "metadata"
-            })
-          : Object.assign(document.createElement("img"), {
-              src: item.src,
-              alt: item.title,
-              loading: "lazy"
-            });
+      const el =
+        item.mediaType === "video"
+          ? Object.assign(document.createElement("video"), { src: item.src, controls: true, preload: "metadata" })
+          : Object.assign(document.createElement("img"), { src: item.src, alt: item.title, loading: "lazy" });
 
-      mediaEl.style.cssText =
-        "width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;background:#111;";
+      el.style.cssText = "width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;";
 
-      const titleEl = document.createElement("div");
-      titleEl.textContent = item.title;
-      titleEl.style.cssText = "font-weight:600;margin-top:8px;";
+      const title = document.createElement("div");
+      title.textContent = item.title;
+      title.style.cssText = "font-weight:600;margin-top:8px;";
 
-      const stageEl = document.createElement("div");
-      stageEl.textContent = item.stageLabel;
-      stageEl.style.cssText = "font-size:12px;opacity:0.75;margin-top:2px;";
-
-      card.appendChild(mediaEl);
-      card.appendChild(titleEl);
-      card.appendChild(stageEl);
+      card.appendChild(el);
+      card.appendChild(title);
       section.appendChild(card);
     });
 
-    targetContainer.appendChild(section);
+    target.appendChild(section);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(renderDefaultMediaFallback, 250));
-  } else {
-    setTimeout(renderDefaultMediaFallback, 250);
-  }
+  window.addEventListener("load", async () => {
+    await new Promise((r) => setTimeout(r, 400));
+    const seeded = await seedRepoMediaIntoDB();
+    await new Promise((r) => setTimeout(r, 300));
+    if (!seeded) {
+      applyDirectDomFallbackIfNeeded();
+    }
+  });
 })();
 </script>
 </body>
