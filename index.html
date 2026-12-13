@@ -2202,5 +2202,69 @@
       document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
     });
   </script>
+  <script id="repo-default-media-loader">
+(function () {
+  const MEDIA_LIST = [
+    { id: "repo-cover", slot: "cover", title: "Di sản Áo dài trong Kỷ nguyên số", mediaType: "image", src: "bia.png" },
+    { id: "repo-giaolinh-img", slot: "gallery", title: "Áo giao lĩnh truyền thống", mediaType: "image", src: "giaolinh.jpg" },
+    { id: "repo-giaolinh-vid", slot: "gallery", title: "Video giới thiệu áo giao lĩnh", mediaType: "video", src: "giaolinh.mp4" },
+    { id: "repo-aotuthan-img", slot: "gallery", title: "Áo tứ thân", mediaType: "image", src: "aotuthan.jpg" },
+    { id: "repo-aotuthan-vid", slot: "gallery", title: "Video giới thiệu áo tứ thân", mediaType: "video", src: "Aotuthan.mp4" },
+    { id: "repo-aonguthan-img", slot: "gallery", title: "Áo ngũ thân", mediaType: "image", src: "aonguthan.jpg" },
+    { id: "repo-aonguthan-vid", slot: "gallery", title: "Video giới thiệu áo ngũ thân", mediaType: "video", src: "aonguthan.mp4" },
+    { id: "repo-lemer-img", slot: "gallery", title: "Áo dài Lemur", mediaType: "image", src: "lemer.jpg" },
+    { id: "repo-lepho-img", slot: "gallery", title: "Áo dài Lê Phổ", mediaType: "image", src: "Lepho.jpg" },
+    { id: "repo-lemerpho-vid", slot: "gallery", title: "Video giới thiệu áo dài Lemur & Lê Phổ", mediaType: "video", src: "lemerpho.mp4" },
+    { id: "repo-raglan-img", slot: "gallery", title: "Áo dài Raglan", mediaType: "image", src: "raglan.jpg" },
+    { id: "repo-raglan-vid", slot: "gallery", title: "Video giới thiệu áo dài Raglan", mediaType: "video", src: "raglan.mp4" },
+    { id: "repo-hiendai-img", slot: "gallery", title: "Áo dài hiện đại", mediaType: "image", src: "aodaihiendai.jpg" },
+    { id: "repo-hiendai-vid", slot: "gallery", title: "Video giới thiệu áo dài hiện đại", mediaType: "video", src: "aodaihiendai.mp4" }
+  ];
+
+  function injectIntoExistingSlots() {
+    const coverItem = MEDIA_LIST.find((x) => x.slot === "cover");
+    if (coverItem) {
+      document.querySelectorAll("img").forEach((img) => {
+        const info = ((img.id || "") + " " + (img.className || "") + " " + (img.alt || "")).toLowerCase();
+        if ((info.includes("cover") || info.includes("bia") || info.includes("hero")) && !img.getAttribute("src")) {
+          img.src = coverItem.src;
+        }
+      });
+    }
+
+    const emptyImgs = Array.from(document.querySelectorAll("img")).filter((img) => {
+      const s = img.getAttribute("src");
+      return !s || s.trim() === "" || s.startsWith("data:,");
+    });
+
+    const galleryItems = MEDIA_LIST.filter((x) => x.slot === "gallery" && x.mediaType === "image");
+    emptyImgs.forEach((img, idx) => {
+      if (galleryItems[idx]) {
+        img.src = galleryItems[idx].src;
+        if (!img.alt) img.alt = galleryItems[idx].title;
+      }
+    });
+
+    const emptyVids = Array.from(document.querySelectorAll("video")).filter((vid) => {
+      const s = vid.getAttribute("src") || (vid.querySelector("source") && vid.querySelector("source").getAttribute("src"));
+      return !s || s.trim() === "";
+    });
+
+    const videoItems = MEDIA_LIST.filter((x) => x.mediaType === "video");
+    emptyVids.forEach((vid, idx) => {
+      if (videoItems[idx]) {
+        vid.src = videoItems[idx].src;
+        vid.controls = true;
+        vid.preload = "metadata";
+      }
+    });
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(injectIntoExistingSlots, 300);
+    setTimeout(injectIntoExistingSlots, 1200);
+  });
+})();
+</script>
 </body>
 </html>
